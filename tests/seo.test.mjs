@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const html = await readFile('site/index.html', 'utf8');
-const LINE = 'Bespoke engagement rings with lab-grown diamonds, designed in Australia.';
+const LINE = 'Bespoke engagement rings with laboratory-grown diamonds, designed in Australia.';
 
 test('the new line is on the page, between the tagline and the opening date', () => {
   const line = html.indexOf('<p class="about rise">');
   const text = html.slice(line).match(/^<p[^>]*>([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
   assert.equal(text, LINE);
-  assert.match(html, /<span class="nowrap">lab-grown<\/span>/);
+  assert.match(html, /<span class="nowrap">laboratory-grown<\/span>/);
   assert.ok(line > html.indexOf('Made once. Meant entirely.</p>'), 'after the tagline');
   assert.ok(line < html.indexOf('<p class="when rise">Commissions open'), 'before the date');
 });
@@ -30,10 +30,11 @@ test('the business details in code match the page', () => {
   assert.ok(html.includes('https://www.instagram.com/aineatelier_/" '), 'Instagram link visible');
 });
 
-test('the description names the plain spelling and lab-grown diamonds', () => {
+test('the description names the plain spelling and laboratory-grown diamonds', () => {
   const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
   assert.match(desc, /AINE/);
-  assert.match(desc, /lab-grown/);
+  assert.match(desc, /laboratory-grown/);
+  assert.doesNotMatch(html, /\blab-grown/);
   assert.ok(desc.length <= 160, `${desc.length} characters`);
   assert.match(html, /<meta property="og:site_name" content="AÏNE">/);
   assert.match(html, /<meta property="og:locale" content="en_AU">/);
