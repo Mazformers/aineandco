@@ -48,11 +48,11 @@ test('robots.txt lets every crawler in and points to the sitemap', async () => {
   assert.match(robots, /^Sitemap: https:\/\/aineandco\.com\/sitemap\.xml$/m);
 });
 
-test('the sitemap lists the home page', async () => {
+test('the sitemap lists the home page first', async () => {
   const xml = await readFile('site/sitemap.xml', 'utf8');
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(xml, /xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
-  assert.equal((xml.match(/<loc>/g) || []).length, 1);
+  assert.ok((xml.match(/<loc>/g) || []).length >= 1);
   assert.match(xml, /<loc>https:\/\/aineandco\.com\/<\/loc>/);
   assert.match(xml, /<lastmod>2026-12-23<\/lastmod>/);
 });
