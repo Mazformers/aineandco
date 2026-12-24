@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createEnquiry, checkPhoto, PRIVACY } from '../site/js/enquiry.js';
+import { createEnquiry, checkPhoto, PRIVACY, validEmail } from '../site/js/enquiry.js';
 
 const URL_ = 'https://abc.supabase.co';
 const KEY = 'sb_publishable_test';
@@ -83,4 +83,11 @@ test('only pictures under 20 MB are taken', () => {
 
 test('the privacy line says what happens to their details', () => {
   assert.equal(PRIVACY, 'We use these details only to reply about your commission. We never share them.');
+});
+
+test('email check', () => {
+  assert.equal(validEmail(' sam@example.com '), true);
+  assert.equal(validEmail('sam@'), false);
+  assert.equal(validEmail(''), false);
+  assert.equal(validEmail(`${'a'.repeat(250)}@x.co`), false);
 });

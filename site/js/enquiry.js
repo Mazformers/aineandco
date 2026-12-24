@@ -1,6 +1,9 @@
 // The enquiry form. An optional photo goes first to the private commission-files bucket,
 // under inspiration/, then the brief goes to submit_brief, which opens a commission in the back office.
-import { validEmail } from './signup.js';
+export const validEmail = (s) => {
+  const v = String(s ?? '').trim();
+  return v.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+};
 
 export const PRIVACY = 'We use these details only to reply about your commission. We never share them.';
 const FAILED = 'That did not send. Please try again, or message us on Instagram.';

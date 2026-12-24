@@ -108,7 +108,7 @@ test('the sitemap lists the work pages', async () => {
 
 test('the home page links to the work pages instead of crowding them in', async () => {
   const h = await read('site/index.html');
-  const work = h.slice(h.indexOf('<section class="work"'), h.indexOf('<section class="start"'));
+  const work = h.slice(h.indexOf('<section class="work"'), h.indexOf('<footer'));
   for (const href of ['work/debel/', 'work/rmeish/', 'work/']) assert.ok(work.includes(`href="${href}"`), href);
   assert.doesNotMatch(work, /piece-text/);
 });

@@ -16,21 +16,7 @@ PUBLISHED = '2026-12-23'
 
 SIGNUP = '''  <section class="cta" aria-labelledby="cta-title">
     <p class="when" id="cta-title">Commissions open in early 2027.</p>
-    <form class="signup" method="post" action="#" novalidate>
-      <div class="field">
-        <label for="email">Your email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-        <button type="submit">Be the first to know</button>
-      </div>
-      <div class="trap" aria-hidden="true">
-        <label for="website">Leave this empty</label>
-        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-      </div>
-      <p class="consent">We will email you once, when commissions open. Unsubscribe any time.</p>
-      <p class="status" role="status" aria-live="polite"></p>
-      <noscript><p class="nojs-note">The sign-up needs JavaScript. You can also follow along on Instagram.</p></noscript>
-    </form>
-    <p class="start-link"><a href="{home}#start">Or start your commission now</a></p>
+    <p class="cta-line"><a class="button-link" href="{home}#start">Start your commission</a></p>
   </section>'''
 
 FOOT = '''  <footer class="foot">
