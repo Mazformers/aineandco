@@ -9,6 +9,10 @@ const GUIDES = [
   { slug: 'engagement-ring-cost-australia', h1: 'What a bespoke engagement ring costs in Australia', title: 'What a bespoke engagement ring costs in Australia · AÏNE' },
   { slug: 'how-a-bespoke-ring-is-made', h1: 'How a bespoke engagement ring is made', title: 'How a bespoke engagement ring is made · AÏNE' },
   { slug: 'diamond-shapes', h1: 'Choosing a diamond shape for an engagement ring', title: 'Choosing a diamond shape for an engagement ring · AÏNE' },
+  { slug: '14k-vs-18k-gold', h1: '14K vs 18K gold for an engagement ring', title: '14K vs 18K gold for an engagement ring · AÏNE', date: '2026-12-24' },
+  { slug: 'bezel-vs-claw-settings', h1: 'Bezel vs claw settings', title: 'Bezel vs claw settings for an engagement ring · AÏNE', date: '2026-12-24' },
+  { slug: 'find-ring-size-secretly', h1: 'How to find their ring size without asking', title: 'How to find their ring size without asking · AÏNE', date: '2026-12-24' },
+  { slug: 'diamond-grading-report', h1: 'How to read a diamond grading report', title: 'How to read a laboratory-grown diamond grading report · AÏNE', date: '2026-12-24' },
 ];
 const PAGES = [{ slug: '', file: 'site/guides/index.html', url: 'https://aineandco.com/guides/' },
   ...GUIDES.map((g) => ({ ...g, file: `site/guides/${g.slug}/index.html`, url: `https://aineandco.com/guides/${g.slug}/` }))];
@@ -44,7 +48,7 @@ test('article details in the code match the page', async () => {
     assert.equal(article.author.name, 'AÏNE');
     assert.equal(article.publisher.name, 'AÏNE');
     assert.equal(article.mainEntityOfPage, g.url);
-    assert.match(article.datePublished, /^2026-12-23$/);
+    assert.equal(article.datePublished, g.date ?? '2026-12-23');
     assert.ok(html.includes(article.description.slice(0, 40)) || html.includes(`content="${article.description}"`), g.file);
     assert.equal(crumbs['@type'], 'BreadcrumbList');
     assert.deepEqual(crumbs.itemListElement.map((i) => i.name), ['AÏNE', 'Guides', g.h1]);
@@ -115,5 +119,13 @@ test('the guides link to each other, from the home page and in the sitemap', asy
     const html = await read(`site/guides/${g.slug}/index.html`);
     const others = GUIDES.filter((o) => o.slug !== g.slug);
     for (const o of others) assert.ok(html.includes(`href="../${o.slug}/"`), `${g.slug} → ${o.slug}`);
+  }
+});
+
+test('every guide points to the enquiry form on the home page', async () => {
+  for (const p of PAGES) {
+    const html = await read(p.file);
+    const home = p.slug ? '../../' : '../';
+    assert.ok(html.includes(`<a href="${home}#start">Or start your commission now</a>`), p.file);
   }
 });
