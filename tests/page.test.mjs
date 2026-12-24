@@ -118,3 +118,24 @@ test('short by default: name, email and timing up front, the rest one tap away',
   assert.ok(form.indexOf('</details>') < form.indexOf('<button type="submit">'), 'send button after the ideas');
   assert.match(form, /<button type="submit">Send<\/button>/);
 });
+
+test('the opening: photos beside the promise, with a button to the form', () => {
+  const hero = html.slice(html.indexOf('<header class="hero'), html.indexOf('</header>'));
+  assert.ok(hero.includes('<section class="gallery'), 'carousel in the opening');
+  const text = hero.slice(hero.indexOf('<div class="hero-text'));
+  for (const s of ['Made once. Meant entirely.', 'designed in Australia.', 'Commissions open in early 2027.']) assert.ok(text.includes(s), s);
+  assert.match(text, /<a class="button-link" href="#start">Start your commission<\/a>/);
+});
+
+test('from render to ring: the render and the finished ring side by side, before the form', () => {
+  const at = html.indexOf('<section class="process"');
+  assert.ok(at > html.indexOf('</header>') && at < html.indexOf('<section class="start'), 'between the opening and the form');
+  const sec = html.slice(at, html.indexOf('</section>', at));
+  assert.match(sec, /<h2 id="process-title" class="kicker">From render to ring<\/h2>/);
+  const imgs = sec.match(/<img [^>]*>/g) || [];
+  assert.equal(imgs.length, 2);
+  assert.match(imgs[0], /debel-render-760\.jpg/);
+  for (const i of imgs) { assert.match(i, /alt="[^"]{20,}"/); assert.match(i, /loading="lazy"/); }
+  assert.match(sec, /<figcaption>The render<\/figcaption>[\s\S]*<figcaption>The ring<\/figcaption>/);
+  assert.match(sec, /href="work\/debel\/"/);
+});
