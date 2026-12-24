@@ -28,6 +28,7 @@ SIGNUP = '''  <section class="cta" aria-labelledby="cta-title">
       <p class="status" role="status" aria-live="polite"></p>
       <noscript><p class="nojs-note">The sign-up needs JavaScript. You can also follow along on Instagram.</p></noscript>
     </form>
+    <p class="start-link"><a href="{home}#start">Or start your commission now</a></p>
   </section>'''
 
 FOOT = '''  <footer class="foot">
@@ -191,6 +192,167 @@ GUIDES = [
             ('Diamond measurements', 'International Gem Society', 'https://www.gemsociety.org/article/diamond-measurements/'),
         ],
     },
+    {
+        'slug': '14k-vs-18k-gold',
+        'published': '2026-12-24',
+        'h1': '14K vs 18K gold for an engagement ring',
+        'title': '14K vs 18K gold for an engagement ring · AÏNE',
+        'card': 'What the numbers mean, how each looks and wears, white gold and allergies, and how to choose.',
+        'description': 'What 14K and 18K mean, how each looks and wears day to day, what to know about white gold and allergies, and how to choose for an engagement ring.',
+        'lede': 'The number tells you how much of the metal is pure gold. 18K is 75 per cent gold and 14K is about 58.5 per cent. 18K has the deeper colour and costs more because it holds more gold. 14K is a little harder, so it shows fewer marks from daily wear. Both are solid gold and both suit an engagement ring.',
+        'body': [
+            ('What the numbers mean', [
+                'Pure gold is 24 karat, and it is too soft to hold a diamond safely. Jewellers mix it with other metals, such as silver, copper, zinc or palladium, to make it stronger and to set its colour. The karat counts the parts of gold out of 24, and the stamp inside the band shows the same thing in parts per thousand.',
+                table(['Karat', 'Gold content', 'Stamp', 'Where you see it'], [
+                    ['9K', '37.5 per cent', '375', 'Fashion pieces and some bands'],
+                    ['14K', 'about 58.5 per cent', '585', 'Engagement rings and everyday pieces'],
+                    ['18K', '75 per cent', '750', 'Engagement rings and fine jewellery'],
+                    ['24K', 'about 99.9 per cent', '999', 'Bullion; too soft to wear as a ring'],
+                ]),
+            ]),
+            ('How they look', [
+                '<strong>Yellow.</strong> 18K yellow is warmer and richer, the colour most people picture when they think of gold. 14K yellow is paler and a little brighter.',
+                '<strong>Rose.</strong> The pink comes from copper. 14K rose usually looks pinker than 18K rose, because there is more copper in the mix.',
+                '<strong>White.</strong> White gold is gold mixed with white metals such as palladium, silver or nickel. It is never quite white on its own, so it is usually plated with rhodium for a bright white finish. The plating wears over time, and a jeweller can replate it.',
+            ]),
+            ('How they wear', [
+                'More alloy makes a harder metal, so 14K takes knocks and scratches a little better than 18K. For someone who works with their hands, goes to the gym in their ring or simply never takes it off, that can matter. 18K is still strong enough for a ring worn every day, and it is what many fine jewellers use for the head that holds the stone.',
+                'Either way, gold scratches and polishes back. A jeweller can refinish a band to look close to new.',
+            ]),
+            ('Allergies', [
+                'Some white gold contains nickel, and nickel is a common cause of skin reactions. If they have reacted to earrings or a watch buckle before, tell your jeweller and ask what the white gold is made with. Yellow and rose gold, and platinum, are other good choices.',
+            ]),
+            ('How to choose', [
+                'Start with the colour they already wear. If their everyday jewellery is warm yellow, 18K will sit beside it naturally. If they wear paler gold, 14K may match better.',
+                'Then think about how hard the ring will work. A hands-on job or an active life points towards 14K. A ring they will take off for the gym and the garden can be 18K.',
+                'You can also mix them. Debel has an 18K yellow gold band with an 18K white gold head, so the diamonds sit in white metal and look brighter against the yellow.',
+            ]),
+        ],
+        'sources': [
+            ('Gold jewellery: caratage and alloys', 'World Gold Council', 'https://www.gold.org/jewellery'),
+            ('18 karat gold, with a carat and fineness table', 'BullionByPost', 'https://www.bullionbypost.co.uk/index/gold/18-karat-gold/'),
+        ],
+    },
+    {
+        'slug': 'bezel-vs-claw-settings',
+        'published': '2026-12-24',
+        'h1': 'Bezel vs claw settings',
+        'title': 'Bezel vs claw settings for an engagement ring · AÏNE',
+        'card': 'How each holds the stone, how much light gets in, what catches and what needs checking.',
+        'description': 'Bezel and claw settings compared for an engagement ring: how each holds the stone, light and sparkle, snagging, upkeep and which shapes suit which.',
+        'lede': 'Claws hold the diamond with small metal tips and leave most of it open to the light. A bezel wraps a thin rim of metal right around its edge. Claws give the most sparkle and the classic look. A bezel protects the stone best, sits smoother and catches on nothing.',
+        'body': [
+            ('How each one works', [
+                '<strong>Claws</strong>, called prongs in the United States, are usually four or six small tips that grip the stone. Four claws show more of the diamond; six hold it more securely and make a round look rounder. Pointed shapes such as pear and marquise get a claw at each point to protect it.',
+                '<strong>A bezel</strong> is a collar of metal around the whole edge of the stone. A half bezel covers two sides and leaves the others open, which lets in more light while still guarding the edges.',
+            ]),
+            ('Side by side', [
+                table(['', 'Claws', 'Bezel'], [
+                    ['Light and sparkle', 'The most: light enters from the sides as well as the top', 'A little less, as the rim covers the edge'],
+                    ['Protection', 'Edges are open to knocks', 'Edges are covered, so chips are much less likely'],
+                    ['Catching', 'Can catch on knitwear and hair', 'Smooth all round'],
+                    ['Upkeep', 'Have the claws checked about once a year', 'Little; clean under the rim now and then'],
+                    ['Look', 'Classic, the stone raised and on show', 'Clean and modern, or soft and vintage'],
+                ]),
+            ]),
+            ('Which shapes suit which', [
+                'Any shape can be set either way. A bezel is especially good for shapes with points or corners that can chip, such as pear, marquise and princess. An emerald cut or a radiant looks crisp and architectural in a bezel. A round brilliant gets the most from claws, because its facets are made to return light from every side.',
+            ]),
+            ('Who each one suits', [
+                'Choose a bezel for someone who works with their hands, wears gloves, plays sport or simply does not want to think about their ring. Choose claws for someone who wants the stone to be the first thing anyone notices and does not mind a yearly check.',
+            ]),
+            ('An example', [
+                '<figure class="photo"><picture>'
+                '<source type="image/webp" srcset="../../img/rmeish-render-760.webp">'
+                '<img src="../../img/rmeish-render-760.jpg" width="760" height="760" alt="Rmeish as its CAD render: an emerald cut diamond bezel set on a fine yellow gold chain" loading="lazy" decoding="async">'
+                '</picture><figcaption>Rmeish, shown as its CAD render.</figcaption></figure>',
+                'Rmeish sets a small emerald cut flat in a yellow gold bezel, so nothing catches and nothing needs minding. It is the same reasoning that makes a bezel a good engagement ring for an active life.',
+            ]),
+        ],
+        'sources': [
+            ('Prong setting', 'Gemological Institute of America, 4Cs', 'https://4cs.gia.edu/?p=39609'),
+            ('Bezel setting engagement rings', 'With Clarity', 'https://www.withclarity.com/pages/bezel-setting-engagement-ring'),
+        ],
+    },
+    {
+        'slug': 'find-ring-size-secretly',
+        'published': '2026-12-24',
+        'h1': 'How to find their ring size without asking',
+        'title': 'How to find their ring size without asking · AÏNE',
+        'card': 'Australian ring sizes, five quiet ways to find theirs, and what to do if you cannot.',
+        'description': 'Australian ring sizes explained, five quiet ways to find their size before a proposal, a size chart in millimetres, and what to do if you still cannot.',
+        'lede': 'Australian ring sizes are letters, with half sizes in between. Most women wear between I and U, and L to M is about average. You can find theirs without giving the surprise away, and if you cannot, the ring can be resized after the proposal.',
+        'body': [
+            ('Five quiet ways to find it', [
+                '<ol class="steps">'
+                '<li><strong>Borrow a ring they already wear.</strong> Ideally one from the ring finger of the left hand. Any jeweller can size it in a minute, or you can measure it yourself (see below). Put it back before it is missed.</li>'
+                '<li><strong>Measure it at home.</strong> Lay the ring on a ruler and measure the inside edge to inside edge, across the widest point, in millimetres. Check it against the chart below.</li>'
+                '<li><strong>Trace it.</strong> If you cannot take the ring away, press it into a bar of soap or trace the inside circle on paper. Both give you the inside diameter.</li>'
+                '<li><strong>Ask someone who knows.</strong> A sister, a close friend or a parent may already know, or can find out without raising suspicion.</li>'
+                '<li><strong>Use a ring from another finger.</strong> A ring worn on the right hand or another finger tells you roughly where they sit. Fingers differ, so treat it as a guide, not the answer.</li>'
+                '</ol>',
+            ]),
+            ('Australian sizes in millimetres', [
+                table(['Size', 'Inside diameter'], [
+                    ['H', 'about 14.9 mm'], ['I', 'about 15.3 mm'], ['J', 'about 15.5 mm'], ['K', 'about 15.9 mm'],
+                    ['L', 'about 16.3 mm'], ['M', 'about 16.7 mm'], ['N', 'about 17.1 mm'], ['O', 'about 17.5 mm'],
+                    ['P', 'about 17.9 mm'], ['Q', 'about 18.3 mm'], ['R', 'about 18.7 mm'], ['S', 'about 19.2 mm'], ['T', 'about 19.6 mm'],
+                ]),
+                '<span class="note">Charts differ by a few tenths of a millimetre between jewellers. If a measurement falls between two sizes, choose the larger.</span>',
+            ]),
+            ('Things that change the size', [
+                'Fingers swell in heat and shrink in the cold, so a ring that fits in winter can feel snug in summer. A wide band fits more tightly than a fine one in the same size, so allow a little more room for a band wider than about 4 mm. Knuckles matter too: the ring has to pass over the knuckle and still sit comfortably below it.',
+            ]),
+            ('If you cannot find out', [
+                'Guess on the larger side. A ring that is a little big can be worn safely until it is resized, while one that is too small cannot be worn at all. At AÏNE we make it slightly larger if you are unsure and resize it once, free, within the first twelve months.',
+            ]),
+        ],
+        'sources': [
+            ('Ring size guide', 'Larsen Jewellery', 'https://www.larsenjewellery.com.au/learn-about/ring-size'),
+            ('Ring size chart, Australian letters', 'Shiels', 'https://shiels.com.au/ring-sizes/chart'),
+            ('Printable Australian ring sizing chart', 'York Jewellers', 'https://cdn.shopify.com/s/files/1/0069/2276/4406/files/York_Jewellers_Ring_Sizing_Chart_2021_1.pdf'),
+        ],
+    },
+    {
+        'slug': 'diamond-grading-report',
+        'published': '2026-12-24',
+        'h1': 'How to read a diamond grading report',
+        'title': 'How to read a laboratory-grown diamond grading report · AÏNE',
+        'card': 'What each line on the report means, the two new quality terms, and how to check a report is real.',
+        'description': 'What each line on a laboratory-grown diamond grading report means, the newer Premium and Standard terms, and how to check the report matches your stone.',
+        'lede': 'A grading report is an independent laboratory’s description of one diamond. It confirms the stone is laboratory-grown, records its size and quality, and gives it a number that is usually laser-inscribed on the stone itself. Every AÏNE stone comes with its own.',
+        'body': [
+            ('The lines that matter', [
+                table(['On the report', 'What it tells you'], [
+                    ['Description', 'That the stone is a laboratory-grown diamond. This should always be stated plainly.'],
+                    ['Shape and cutting style', 'Oval brilliant, emerald cut and so on.'],
+                    ['Measurements', 'Length, width and depth in millimetres. Two stones of the same weight can look quite different in size.'],
+                    ['Carat weight', 'The weight, to two decimal places. One carat is a fifth of a gram.'],
+                    ['Colour', 'On a scale from D, completely colourless, down through E, F, G and beyond, which show a little warmth.'],
+                    ['Clarity', 'How free the stone is of tiny inclusions, from FL and IF through VVS, VS and SI.'],
+                    ['Cut, polish and symmetry', 'How well the stone was cut and finished. Cut matters most for sparkle.'],
+                    ['Fluorescence', 'Whether it glows under ultraviolet light. None or faint is usual.'],
+                    ['Inscription', 'The number laser-inscribed on the edge of the stone, often starting with LG.'],
+                    ['Comments', 'How the stone was grown (CVD or HPHT) and whether it shows any sign of treatment after growth.'],
+                ], wide=True),
+            ]),
+            ('Growth method and treatment', [
+                'Laboratory-grown diamonds are made one of two ways. CVD builds the crystal from carbon-rich gas, layer by layer. HPHT recreates the heat and pressure deep in the earth. Both produce the same diamond crystal, and neither is better in itself.',
+                'Some stones are treated after growing to improve their colour. A report may say the stone is “as grown” with no sign of treatment after growth. That is a good line to look for, and it is worth asking about if it is missing.',
+            ]),
+            ('Premium and Standard', [
+                'Since October 2025, one of the largest grading laboratories no longer gives laboratory-grown diamonds separate colour and clarity grades. It describes each stone as Premium or Standard instead. Premium needs D colour, VVS clarity or better and excellent polish and symmetry, plus an excellent cut grade for a round. Standard covers E to J colour and VS clarity or better. Other laboratories still give full grades, so you may see either style.',
+            ]),
+            ('Checking a report is real', [
+                'Every major laboratory lets you look up a report online by its number. Check that the shape, measurements and weight match what you were told. Then ask to see the inscription under a loupe or a microscope, and confirm the number matches the report. If a seller cannot show you both, ask why.',
+            ]),
+        ],
+        'sources': [
+            ('New descriptive terminology for laboratory-grown diamonds', 'Gemological Institute of America', 'https://www.gia.edu/articles/new-descriptive-terminology-for-laboratory-grown-diamonds'),
+            ('Updated laboratory-grown diamond services, from 1 October 2025', 'Gemological Institute of America', 'https://www.gia.edu/articles/updated-laboratory-grown-diamond-services-to-launch-october-1'),
+            ('Reports to indicate post-growth treatments', 'Rapaport', 'https://rapaport.com/news/igi-lab-grown-reports-to-indicate-treatments/'),
+        ],
+    },
 ]
 
 
@@ -224,14 +386,15 @@ def head(title, description, url, extra_ld, depth):
 
 
 def para(block):
-    return block if block.startswith('<') and not block.startswith('<span') else f'<p>{block}</p>'
+    raw = block.startswith(('<ol', '<ul', '<div', '<figure', '<table', '<p', '<section'))
+    return block if raw else f'<p>{block}</p>'
 
 
 def guide_page(g):
     url = f'{SITE}/guides/{g["slug"]}/'
     article = {
         '@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['description'],
-        'inLanguage': 'en-AU', 'datePublished': PUBLISHED, 'dateModified': PUBLISHED,
+        'inLanguage': 'en-AU', 'datePublished': g.get('published', PUBLISHED), 'dateModified': g.get('published', PUBLISHED),
         'author': {'@type': 'Organization', 'name': 'AÏNE', 'url': f'{SITE}/'},
         'publisher': {'@type': 'Organization', 'name': 'AÏNE', 'url': f'{SITE}/', 'logo': {'@type': 'ImageObject', 'url': f'{SITE}/favicon.png'}},
         'image': f'{SITE}/img/share.jpg', 'mainEntityOfPage': url,
@@ -257,7 +420,7 @@ def guide_page(g):
     <h1>{g['h1']}</h1>
     <p class="lede">{g['lede']}</p>
 {sections}{sources}  </article>
-{SIGNUP}
+{SIGNUP.format(home='../../')}
   <nav class="more" aria-label="More guides"><h2>More guides</h2><ul>{others}</ul></nav>
 {FOOT.format(home='../../', guides='../')}
 </main>
@@ -269,7 +432,7 @@ def guide_page(g):
 
 def index_page():
     url = f'{SITE}/guides/'
-    description = 'Plain answers on laboratory-grown diamonds, engagement ring prices in Australia, how a bespoke ring is made and choosing a diamond shape.'
+    description = 'Plain answers on laboratory-grown diamonds, ring prices in Australia, diamond shapes, gold, settings, ring sizes and grading reports.'
     listing = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Guides', 'description': description, 'url': url, 'inLanguage': 'en-AU',
                'hasPart': [{'@type': 'Article', 'headline': g['h1'], 'url': f'{SITE}/guides/{g["slug"]}/'} for g in GUIDES]}
     cards = ''.join(f'<li><a href="{g["slug"]}/"><span class="card-title">{g["h1"]}</span><span class="card-text">{g["card"]}</span></a></li>' for g in GUIDES)
@@ -281,7 +444,7 @@ def index_page():
     <p class="lede">Plain answers to the questions people ask before commissioning an engagement ring. Prices are in Australian dollars and include GST.</p>
     <ul class="cards">{cards}</ul>
   </article>
-{SIGNUP}
+{SIGNUP.format(home='../')}
 {FOOT.format(home='../', guides='./')}
 </main>
 <script type="module" src="../js/guide.js"></script>
@@ -297,8 +460,9 @@ def main():
         d = OUT / g['slug']
         d.mkdir(exist_ok=True)
         (d / 'index.html').write_text(guide_page(g), encoding='utf-8')
-    urls = [f'{SITE}/', f'{SITE}/guides/'] + [f'{SITE}/guides/{g["slug"]}/' for g in GUIDES]
-    entries = ''.join(f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{PUBLISHED}</lastmod>\n  </url>\n' for u in urls)
+    latest = max(g.get('published', PUBLISHED) for g in GUIDES)
+    urls = [(f'{SITE}/', latest), (f'{SITE}/guides/', latest)] + [(f'{SITE}/guides/{g["slug"]}/', g.get('published', PUBLISHED)) for g in GUIDES]
+    entries = ''.join(f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n' for u, d in urls)
     Path('site/sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n', encoding='utf-8')
     print('wrote', len(GUIDES) + 1, 'pages and the sitemap')
 
