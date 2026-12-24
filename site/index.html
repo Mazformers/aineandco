@@ -91,41 +91,11 @@
 
   <section class="start first rise" id="start" aria-labelledby="start-title">
     <h2 id="start-title" class="kicker">Start your commission</h2>
-    <p class="about">Tell us what you have in mind. Choose what you know and leave the rest; we will work it out together. You see your ring as a CAD render before anything is made.</p>
+    <p class="about">Leave your name and email, and we will be in touch. Add your ideas if you have them; we will work out the rest together, and you see your ring as a CAD render before anything is made.</p>
     <form class="enquiry" method="post" action="#" novalidate>
       <div class="enquiry-fields">
         <div class="field"><label for="e-name">Your name</label><input id="e-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
         <div class="field"><label for="e-email">Your email</label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="e-shape">Diamond shape</label><select id="e-shape" name="shape">
-          <option value="">Not sure yet</option>
-          <option value="oval">Oval</option>
-          <option value="round">Round</option>
-          <option value="emerald">Emerald</option>
-          <option value="pear">Pear</option>
-          <option value="elongated-cushion">Elongated cushion</option>
-          <option value="cushion">Cushion</option>
-          <option value="radiant">Radiant</option>
-          <option value="marquise">Marquise</option>
-        </select></div>
-        <div class="field"><label for="e-metal">Metal</label><select id="e-metal" name="metal">
-          <option value="">Not sure yet</option>
-          <option value="14k-yellow">14K yellow gold</option>
-          <option value="14k-white">14K white gold</option>
-          <option value="14k-rose">14K rose gold</option>
-          <option value="18k-yellow">18K yellow gold</option>
-          <option value="18k-white">18K white gold</option>
-          <option value="18k-rose">18K rose gold</option>
-          <option value="platinum">Platinum</option>
-        </select></div>
-        <div class="field"><label for="e-setting">Setting</label><select id="e-setting" name="setting">
-          <option value="">Not sure yet</option>
-          <option value="solitaire">Solitaire</option>
-          <option value="bezel">Bezel</option>
-          <option value="hidden-halo">Hidden halo</option>
-          <option value="halo">Halo</option>
-          <option value="three-stone">Three stone</option>
-          <option value="toi-et-moi">Toi et moi</option>
-        </select></div>
         <div class="field"><label for="e-timeline">When you need it</label><select id="e-timeline" name="timeline">
           <option value="">Not sure yet</option>
           <option value="Within 3 months">Within 3 months</option>
@@ -133,18 +103,53 @@
           <option value="6 to 12 months">6 to 12 months</option>
           <option value="Just looking for now">Just looking for now</option>
         </select></div>
-        <div class="field"><label for="e-notes">Anything else (optional)</label><textarea id="e-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
-        <div class="field photo-field">
-          <span class="label-like" id="e-photo-label">A photo you love (optional)</span>
-          <label class="photo-button" for="e-photo">Choose a photo</label>
-          <input id="e-photo" name="photo" type="file" accept="image/*" class="visually-hidden" aria-labelledby="e-photo-label">
-          <span class="photo-name" aria-live="polite"></span>
-        </div>
+        <details class="ideas">
+          <summary>Add your ideas (optional)</summary>
+          <div class="ideas-fields">
+            <div class="field"><label for="e-shape">Diamond shape</label><select id="e-shape" name="shape">
+              <option value="">Not sure yet</option>
+              <option value="oval">Oval</option>
+              <option value="round">Round</option>
+              <option value="emerald">Emerald</option>
+              <option value="pear">Pear</option>
+              <option value="elongated-cushion">Elongated cushion</option>
+              <option value="cushion">Cushion</option>
+              <option value="radiant">Radiant</option>
+              <option value="marquise">Marquise</option>
+            </select></div>
+            <div class="field"><label for="e-metal">Metal</label><select id="e-metal" name="metal">
+              <option value="">Not sure yet</option>
+              <option value="14k-yellow">14K yellow gold</option>
+              <option value="14k-white">14K white gold</option>
+              <option value="14k-rose">14K rose gold</option>
+              <option value="18k-yellow">18K yellow gold</option>
+              <option value="18k-white">18K white gold</option>
+              <option value="18k-rose">18K rose gold</option>
+              <option value="platinum">Platinum</option>
+            </select></div>
+            <div class="field"><label for="e-setting">Setting</label><select id="e-setting" name="setting">
+              <option value="">Not sure yet</option>
+              <option value="solitaire">Solitaire</option>
+              <option value="bezel">Bezel</option>
+              <option value="hidden-halo">Hidden halo</option>
+              <option value="halo">Halo</option>
+              <option value="three-stone">Three stone</option>
+              <option value="toi-et-moi">Toi et moi</option>
+            </select></div>
+            <div class="field"><label for="e-notes">Anything else</label><textarea id="e-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
+            <div class="field photo-field">
+              <span class="label-like" id="e-photo-label">A photo you love</span>
+              <label class="photo-button" for="e-photo">Choose a photo</label>
+              <input id="e-photo" name="photo" type="file" accept="image/*" class="visually-hidden" aria-labelledby="e-photo-label">
+              <span class="photo-name" aria-live="polite"></span>
+            </div>
+          </div>
+        </details>
         <div class="trap" aria-hidden="true">
           <label for="e-website">Leave this empty</label>
           <input id="e-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <div class="field"><button type="submit">Send your brief</button></div>
+        <div class="field"><button type="submit">Send</button></div>
         <p class="consent">We use these details only to reply about your commission. We never share them.</p>
       </div>
       <p class="status" role="status" aria-live="polite"></p>

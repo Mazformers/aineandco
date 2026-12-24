@@ -85,7 +85,7 @@ test('recent work: two tiles linking to each piece, no prices', () => {
 
 test('the enquiry form: labelled fields, a hidden trap, an optional photo, the privacy line', () => {
   const form = html.slice(html.indexOf('<form class="enquiry"'), html.indexOf('</form>', html.indexOf('<form class="enquiry"')));
-  for (const [id, label] of [['e-name', 'Your name'], ['e-email', 'Your email'], ['e-shape', 'Diamond shape'], ['e-metal', 'Metal'], ['e-setting', 'Setting'], ['e-timeline', 'When you need it'], ['e-notes', 'Anything else (optional)']]) {
+  for (const [id, label] of [['e-name', 'Your name'], ['e-email', 'Your email'], ['e-shape', 'Diamond shape'], ['e-metal', 'Metal'], ['e-setting', 'Setting'], ['e-timeline', 'When you need it'], ['e-notes', 'Anything else']]) {
     assert.match(form, new RegExp(`<label for="${id}">${label.replace(/[()]/g, '\\$&')}</label>`), id);
   }
   assert.match(form, /<input id="e-email" name="email" type="email" autocomplete="email" required>/);
@@ -105,4 +105,16 @@ test('one form only: the commission brief, straight after the opening line', () 
   const start = html.indexOf('<section class="start');
   assert.ok(when > 0 && when < start && start < html.indexOf('<section class="work"'));
   assert.doesNotMatch(html, /Or start your commission now/);
+});
+
+test('short by default: name, email and timing up front, the rest one tap away', () => {
+  const form = html.slice(html.indexOf('<form class="enquiry"'), html.indexOf('</form>', html.indexOf('<form class="enquiry"')));
+  const ideas = form.slice(form.indexOf('<details class="ideas"'), form.indexOf('</details>'));
+  const upfront = form.replace(ideas, '');
+  assert.match(ideas, /<summary>Add your ideas \(optional\)<\/summary>/);
+  for (const id of ['e-shape', 'e-metal', 'e-setting', 'e-notes', 'e-photo']) assert.ok(ideas.includes(`id="${id}"`), `${id} inside ideas`);
+  for (const id of ['e-name', 'e-email', 'e-timeline']) assert.ok(upfront.includes(`id="${id}"`), `${id} up front`);
+  assert.ok(form.indexOf('id="e-timeline"') < form.indexOf('<details'), 'timing before the ideas');
+  assert.ok(form.indexOf('</details>') < form.indexOf('<button type="submit">'), 'send button after the ideas');
+  assert.match(form, /<button type="submit">Send<\/button>/);
 });

@@ -88,7 +88,10 @@ export function mountEnquiry(form, { url, key }) {
   const enquiry = createEnquiry({ url, key });
   const say = (text, bad) => { status.textContent = text; status.classList.toggle('is-error', !!bad); };
   const preset = presetFor(location.search);
-  if (preset) for (const [k, v] of Object.entries(preset)) form.elements[k].value = v;
+  if (preset) {
+    for (const [k, v] of Object.entries(preset)) form.elements[k].value = v;
+    form.querySelector('.ideas').open = true;
+  }
 
   input.addEventListener('change', () => {
     const file = input.files[0];
@@ -120,6 +123,7 @@ export function mountEnquiry(form, { url, key }) {
       form.classList.add('is-done');
       say('Thank you. Your brief is with us, and we will reply by email.');
       form.reset();
+      form.querySelector('.ideas').open = false;
       chosen.textContent = '';
     } else {
       say(result.error, true);

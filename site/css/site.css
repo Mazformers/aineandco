@@ -155,3 +155,10 @@ html:not(.js) .enquiry-fields { display: none; }
 @media (max-width: 420px) { .spec { grid-template-columns: 1fr; } .spec dt { border-bottom: 0; padding-bottom: 0; } }
 .start.first { margin-top: 6px; padding-top: 0; border-top: 0; }
 .start.first.rise { animation-delay: .55s; }
+.ideas { border-bottom: 1px solid var(--faint); }
+.ideas summary { list-style: none; cursor: pointer; padding: 16px 4px; font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+.ideas summary::-webkit-details-marker { display: none; }
+.ideas summary::after { content: '+'; display: inline-block; margin-left: 10px; font-size: 16px; letter-spacing: 0; transition: transform .3s; }
+.ideas[open] summary::after { transform: rotate(45deg); }
+.ideas summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ideas-fields { display: flex; flex-direction: column; gap: 22px; padding: 6px 0 24px; }
