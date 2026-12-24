@@ -27,10 +27,11 @@ test('with a token, the Cloudflare beacon is added once', () => {
   const s = doc.added[0];
   assert.equal(s.src, 'https://static.cloudflareinsights.com/beacon.min.js');
   assert.equal(s.defer, true);
+  assert.equal(s.type, 'module');
   assert.deepEqual(JSON.parse(s.attrs['data-cf-beacon']), { token: 'abc123' });
 });
 
-test('the token is a plain string, and every page loads a script that adds analytics', async () => {
-  assert.equal(typeof CF_TOKEN, 'string');
+test('the aineandco.com token is set, and every page loads a script that adds analytics', async () => {
+  assert.equal(CF_TOKEN, '6f230a63a9f84bcdb370cec71163fe96');
   for (const f of ['site/js/main.js', 'site/js/guide.js']) assert.match(await readFile(f, 'utf8'), /addAnalytics\(\)/, f);
 });
