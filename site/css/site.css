@@ -30,7 +30,7 @@ html:not(.js) .slide:first-child { opacity: 1; }
 .pause span { width: 10px; height: 12px; border-left: 2px solid var(--soft); border-right: 2px solid var(--soft); }
 .pause[data-state="paused"] span { width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--soft); }
 html:not(.js) .controls { display: none; }
-html:not(.js) .signup .field, html:not(.js) .signup .consent, html:not(.js) .enquiry-fields { display: none; }
+html:not(.js) .enquiry-fields { display: none; }
 
 .line { margin: 26px 0 6px; font-family: 'Cormorant', Georgia, serif; font-weight: 300; font-size: clamp(28px, 6vw, 36px); line-height: 1.15; }
 .about { margin: 0 auto 14px; max-width: 36ch; text-wrap: balance; font-size: 17px; line-height: 1.5; color: var(--soft); }
@@ -153,3 +153,12 @@ html:not(.js) .signup .field, html:not(.js) .signup .consent, html:not(.js) .enq
 .button-link { display: inline-block; min-height: 50px; padding: 16px 28px; background: var(--gold); color: var(--ground); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; transition: background .3s; }
 .button-link:hover, .button-link:focus-visible { background: #D3BD95; }
 @media (max-width: 420px) { .spec { grid-template-columns: 1fr; } .spec dt { border-bottom: 0; padding-bottom: 0; } }
+.start.first { margin-top: 6px; padding-top: 0; border-top: 0; }
+.start.first.rise { animation-delay: .55s; }
+.ideas { border-bottom: 1px solid var(--faint); }
+.ideas summary { list-style: none; cursor: pointer; padding: 16px 4px; font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+.ideas summary::-webkit-details-marker { display: none; }
+.ideas summary::after { content: '+'; display: inline-block; margin-left: 10px; font-size: 16px; letter-spacing: 0; transition: transform .3s; }
+.ideas[open] summary::after { transform: rotate(45deg); }
+.ideas summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ideas-fields { display: flex; flex-direction: column; gap: 22px; padding: 6px 0 24px; }

@@ -13,7 +13,7 @@ test('language, title and a single heading', () => {
 });
 
 test('the agreed words, exactly', () => {
-  for (const s of ['Made once. Meant entirely.', 'Commissions open in early 2027.', 'Be the first to know', 'We will email you once, when commissions open. Unsubscribe any time.', '© 2026 AÏNE', 'https://www.instagram.com/aineatelier_/']) {
+  for (const s of ['Made once. Meant entirely.', 'Commissions open in early 2027.', '© 2026 AÏNE', 'https://www.instagram.com/aineatelier_/']) {
     assert.ok(html.includes(s), s);
   }
   assert.match(html, /<span lang="ar" dir="rtl">عيوني<\/span> · my eyes/);
@@ -41,8 +41,6 @@ test('five photos, described, the first loading first', () => {
 test('controls people can use', () => {
   assert.equal((html.match(/<button[^>]*class="dot"/g) || []).length, 5);
   assert.match(html, /<button[^>]*class="pause"[^>]*aria-pressed="false"/);
-  assert.match(html, /<label for="email">Your email<\/label>/);
-  assert.match(html, /<input id="email" name="email" type="email" autocomplete="email" required>/);
   assert.match(html, /name="website"[^>]*tabindex="-1"/);
   assert.match(html, /aria-hidden="true"[^>]*class="trap"|class="trap"[^>]*aria-hidden="true"/);
   assert.match(html, /role="status"/);
@@ -71,14 +69,12 @@ test('every local file exists, nothing loads from elsewhere', () => {
 
 test('without JavaScript the form is hidden, so an email can never land in the address bar', async () => {
   const css = await readFile('site/css/site.css', 'utf8');
-  assert.match(css, /html:not\(\.js\) \.signup \.field[^{]*\{[^}]*display:\s*none/);
-  assert.match(html, /<form class="signup[^"]*"[^>]*method="post"/);
   assert.match(css, /html:not\(\.js\)[^{]*\.enquiry-fields[^{]*\{[^}]*display:\s*none/);
   assert.match(html, /<form class="enquiry"[^>]*method="post"/);
 });
 
 test('recent work: two tiles linking to each piece, no prices', () => {
-  const work = html.slice(html.indexOf('<section class="work"'), html.indexOf('<section class="start"'));
+  const work = html.slice(html.indexOf('<section class="work"'), html.indexOf('<footer'));
   assert.match(work, /<h2 id="work-title" class="kicker">Recent work<\/h2>/);
   const imgs = work.match(/<img [^>]*>/g) || [];
   assert.equal(imgs.length, 2);
@@ -89,7 +85,7 @@ test('recent work: two tiles linking to each piece, no prices', () => {
 
 test('the enquiry form: labelled fields, a hidden trap, an optional photo, the privacy line', () => {
   const form = html.slice(html.indexOf('<form class="enquiry"'), html.indexOf('</form>', html.indexOf('<form class="enquiry"')));
-  for (const [id, label] of [['e-name', 'Your name'], ['e-email', 'Your email'], ['e-shape', 'Diamond shape'], ['e-metal', 'Metal'], ['e-setting', 'Setting'], ['e-timeline', 'When you need it'], ['e-notes', 'Anything else (optional)']]) {
+  for (const [id, label] of [['e-name', 'Your name'], ['e-email', 'Your email'], ['e-shape', 'Diamond shape'], ['e-metal', 'Metal'], ['e-setting', 'Setting'], ['e-timeline', 'When you need it'], ['e-notes', 'Anything else']]) {
     assert.match(form, new RegExp(`<label for="${id}">${label.replace(/[()]/g, '\\$&')}</label>`), id);
   }
   assert.match(form, /<input id="e-email" name="email" type="email" autocomplete="email" required>/);
@@ -100,5 +96,25 @@ test('the enquiry form: labelled fields, a hidden trap, an optional photo, the p
   assert.match(form, /<noscript>/);
   // Shape, setting and metal values match the back office pick lists.
   for (const v of ['oval', 'elongated-cushion', '14k-yellow', '18k-white', 'platinum', 'bezel', 'hidden-halo', 'three-stone', 'toi-et-moi']) assert.match(form, new RegExp(`value="${v}"`), v);
-  assert.match(html, /<a href="#start">Or start your commission now<\/a>/);
+});
+
+test('one form only: the commission brief, straight after the opening line', () => {
+  assert.doesNotMatch(html, /class="signup|Be the first to know|We will email you once/);
+  assert.equal((html.match(/<form /g) || []).length, 1);
+  const when = html.indexOf('<p class="when rise">Commissions open in early 2027.</p>');
+  const start = html.indexOf('<section class="start');
+  assert.ok(when > 0 && when < start && start < html.indexOf('<section class="work"'));
+  assert.doesNotMatch(html, /Or start your commission now/);
+});
+
+test('short by default: name, email and timing up front, the rest one tap away', () => {
+  const form = html.slice(html.indexOf('<form class="enquiry"'), html.indexOf('</form>', html.indexOf('<form class="enquiry"')));
+  const ideas = form.slice(form.indexOf('<details class="ideas"'), form.indexOf('</details>'));
+  const upfront = form.replace(ideas, '');
+  assert.match(ideas, /<summary>Add your ideas \(optional\)<\/summary>/);
+  for (const id of ['e-shape', 'e-metal', 'e-setting', 'e-notes', 'e-photo']) assert.ok(ideas.includes(`id="${id}"`), `${id} inside ideas`);
+  for (const id of ['e-name', 'e-email', 'e-timeline']) assert.ok(upfront.includes(`id="${id}"`), `${id} up front`);
+  assert.ok(form.indexOf('id="e-timeline"') < form.indexOf('<details'), 'timing before the ideas');
+  assert.ok(form.indexOf('</details>') < form.indexOf('<button type="submit">'), 'send button after the ideas');
+  assert.match(form, /<button type="submit">Send<\/button>/);
 });

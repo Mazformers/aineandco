@@ -55,14 +55,11 @@ test('article details in the code match the page', async () => {
   }
 });
 
-test('each guide ends with the waiting list sign-up', async () => {
+test('each guide ends with one way in: a button to the commission form, and no email box of its own', async () => {
   for (const p of PAGES) {
     const html = await read(p.file);
-    assert.match(html, /<form class="signup[^"]*" method="post" action="#" novalidate>/);
-    assert.match(html, /<input id="email" name="email" type="email" autocomplete="email" required>/);
-    assert.match(html, /name="website"[^>]*tabindex="-1"/);
+    assert.doesNotMatch(html, /<form /);
     assert.ok(html.includes('Commissions open in early 2027.'));
-    assert.ok(html.includes('We will email you once, when commissions open. Unsubscribe any time.'));
     assert.match(html, /<script type="module" src="\.\.\/(\.\.\/)?js\/guide\.js"><\/script>/);
   }
 });
@@ -126,6 +123,6 @@ test('every guide points to the enquiry form on the home page', async () => {
   for (const p of PAGES) {
     const html = await read(p.file);
     const home = p.slug ? '../../' : '../';
-    assert.ok(html.includes(`<a href="${home}#start">Or start your commission now</a>`), p.file);
+    assert.ok(html.includes(`<a class="button-link" href="${home}#start">Start your commission</a>`), p.file);
   }
 });
