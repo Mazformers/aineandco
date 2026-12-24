@@ -139,3 +139,30 @@ test('from render to ring: the render and the finished ring side by side, before
   assert.match(sec, /<figcaption>The render<\/figcaption>[\s\S]*<figcaption>The ring<\/figcaption>/);
   assert.match(sec, /href="work\/debel\/"/);
 });
+
+test('phones get photos sized for where they are shown', () => {
+  for (const img of html.match(/<img [^>]*srcset="[^"]*"[^>]*>/g)) {
+    assert.match(img, /sizes="[^"]+"/, img.slice(0, 80));
+    assert.match(img, /480w/, img.slice(0, 80));
+    assert.doesNotMatch(img, /sizes="[^"]*\b100vw"/, img.slice(0, 80));
+  }
+  for (const id of ['work-title', 'process-title']) {
+    const at = html.indexOf(`id="${id}"`);
+    const sec = html.slice(at, html.indexOf('</section>', at));
+    for (const img of sec.match(/<img [^>]*>/g)) assert.match(img, /srcset="[^"]*480w/, `${id}: ${img.slice(0, 60)}`);
+  }
+});
+
+test('the opening photo is requested first, without scripts jumping ahead of the first paint', () => {
+  const first = (html.match(/<img [^>]*>/) || [''])[0];
+  assert.match(first, /img\/slide-1-/);
+  assert.match(first, /loading="eager"/);
+  assert.match(first, /fetchpriority="high"/);
+  assert.doesNotMatch(html, /rel="modulepreload"/);
+});
+
+test('the opening photo never starts invisible, so it counts as painted straight away', async () => {
+  const css = await readFile('site/css/site.css', 'utf8');
+  assert.match(css, /@keyframes rise-move \{ from \{ transform: translateY\(12px\); \} \}/);
+  assert.match(css, /\.hero \.gallery\.rise \{ animation-name: rise-move; \}/);
+});

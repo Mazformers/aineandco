@@ -1,28 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aineandco.com/</loc>
     <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-1-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-2-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-3-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-4-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-5-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/debel-render-760.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-4-640.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-2-640.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/rmeish-wrist-1-640.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://aineandco.com/guides/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://aineandco.com/guides/lab-grown-vs-natural-diamonds/</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://aineandco.com/guides/engagement-ring-cost-australia/</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://aineandco.com/guides/how-a-bespoke-ring-is-made/</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://aineandco.com/guides/diamond-shapes/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://aineandco.com/work/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-2-640.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/rmeish-wrist-1-640.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://aineandco.com/guides/14k-vs-18k-gold/</loc>
@@ -31,25 +52,73 @@
   <url>
     <loc>https://aineandco.com/guides/bezel-vs-claw-settings/</loc>
     <lastmod>2026-12-24</lastmod>
-  </url>
-  <url>
-    <loc>https://aineandco.com/guides/find-ring-size-secretly/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://aineandco.com/img/rmeish-wrist-1-1080.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://aineandco.com/guides/diamond-grading-report/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://aineandco.com/work/</loc>
+    <loc>https://aineandco.com/guides/diamond-shapes/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-1-1080.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aineandco.com/guides/engagement-ring-cost-australia/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://aineandco.com/guides/find-ring-size-secretly/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://aineandco.com/guides/how-a-bespoke-ring-is-made/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://aineandco.com/guides/lab-grown-vs-natural-diamonds/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://aineandco.com/work/debel/</loc>
     <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-1-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-2-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-3-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-4-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/slide-5-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/debel-spec-1080.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://aineandco.com/work/rmeish/</loc>
     <lastmod>2026-12-24</lastmod>
+    <image:image>
+      <image:loc>https://aineandco.com/img/rmeish-wrist-1-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/rmeish-wrist-2-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/rmeish-wrist-3-1080.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://aineandco.com/img/rmeish-spec-1080.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>
