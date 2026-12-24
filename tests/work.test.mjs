@@ -130,3 +130,13 @@ test('Debel is described as a hidden halo in a cathedral setting, never a plain 
   assert.match(d, /hidden halo/i);
   assert.match(d, /cathedral/i);
 });
+
+test('photos in a two-across grid ask for half-width sizes', async () => {
+  for (const p of PIECES) {
+    const h = await read(`site/work/${p.slug}/index.html`);
+    for (const fig of h.match(/<figure class="shot">[\s\S]*?<\/figure>/g) || []) {
+      if (fig === (h.match(/<figure class="shot[^"]*">[\s\S]*?<\/figure>/) || [])[0]) continue;
+      for (const img of fig.match(/<img [^>]*>/g)) assert.match(img, /sizes="\(min-width: 760px\) 334px, 50vw"/, p.slug);
+    }
+  }
+});

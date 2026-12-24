@@ -187,3 +187,6 @@ html:not(.js) .enquiry-fields { display: none; }
 .pairs figure { margin: 0; }
 .pairs img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 2px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
 .pairs figcaption { margin-top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+/* The opening photo rises without fading in, so browsers count it as painted straight away. */
+@keyframes rise-move { from { transform: translateY(12px); } }
+.hero .gallery.rise { animation-name: rise-move; }

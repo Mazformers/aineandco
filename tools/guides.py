@@ -4,8 +4,13 @@ Run from the repository root: python3 tools/guides.py
 Writes site/guides/index.html and one folder per guide. The copy lives here,
 in GUIDES, so a wording change is made once and every page stays in one style.
 """
+import hashlib
 import html
 import json
+import posixpath
+import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import work
@@ -169,8 +174,8 @@ GUIDES = [
             ]),
             ('An example', [
                 '<figure class="photo"><picture>'
-                '<source type="image/webp" srcset="../../img/slide-1-640.webp 640w, ../../img/slide-1-1080.webp 1080w" sizes="(min-width: 760px) 640px, 100vw">'
-                '<img src="../../img/slide-1-1080.jpg" srcset="../../img/slide-1-640.jpg 640w, ../../img/slide-1-1080.jpg 1080w" sizes="(min-width: 760px) 640px, 100vw" width="1080" height="1350" alt="Debel on the hand, seen from above: an oval laboratory-grown diamond on a fine yellow gold band set with small diamonds" loading="lazy" decoding="async">'
+                '<source type="image/webp" srcset="../../img/slide-1-480.webp 480w, ../../img/slide-1-640.webp 640w, ../../img/slide-1-1080.webp 1080w" sizes="(min-width: 760px) 640px, 100vw">'
+                '<img src="../../img/slide-1-1080.jpg" srcset="../../img/slide-1-480.jpg 480w, ../../img/slide-1-640.jpg 640w, ../../img/slide-1-1080.jpg 1080w" sizes="(min-width: 760px) 640px, 100vw" width="1080" height="1350" alt="Debel on the hand, seen from above: an oval laboratory-grown diamond on a fine yellow gold band set with small diamonds" loading="lazy" decoding="async">'
                 '</picture><figcaption>Debel, from the AÏNE collection.</figcaption></figure>',
                 'Debel has an oval laboratory-grown diamond measuring 11.77 × 8.09 mm over a hidden halo, in a cathedral setting on a yellow gold band. The hidden halo adds sparkle from the side without changing the clean outline of the oval, and the white gold setting keeps the stones looking bright against the yellow gold.',
             ]),
@@ -251,8 +256,8 @@ GUIDES = [
             ]),
             ('An example', [
                 '<figure class="photo"><picture>'
-                '<source type="image/webp" srcset="../../img/rmeish-wrist-1-640.webp 640w, ../../img/rmeish-wrist-1-1080.webp 1080w" sizes="(min-width: 760px) 640px, 100vw">'
-                '<img src="../../img/rmeish-wrist-1-1080.jpg" srcset="../../img/rmeish-wrist-1-640.jpg 640w, ../../img/rmeish-wrist-1-1080.jpg 1080w" sizes="(min-width: 760px) 640px, 100vw" width="1080" height="1080" alt="Rmeish on the wrist: an emerald cut laboratory-grown diamond bezel set in yellow gold on a fine chain" loading="lazy" decoding="async">'
+                '<source type="image/webp" srcset="../../img/rmeish-wrist-1-480.webp 480w, ../../img/rmeish-wrist-1-640.webp 640w, ../../img/rmeish-wrist-1-1080.webp 1080w" sizes="(min-width: 760px) 640px, 100vw">'
+                '<img src="../../img/rmeish-wrist-1-1080.jpg" srcset="../../img/rmeish-wrist-1-480.jpg 480w, ../../img/rmeish-wrist-1-640.jpg 640w, ../../img/rmeish-wrist-1-1080.jpg 1080w" sizes="(min-width: 760px) 640px, 100vw" width="1080" height="1080" alt="Rmeish on the wrist: an emerald cut laboratory-grown diamond bezel set in yellow gold on a fine chain" loading="lazy" decoding="async">'
                 '</picture><figcaption>Rmeish, from <a href="../../work/rmeish/">recent work</a>.</figcaption></figure>',
                 'Rmeish sets a small emerald cut flat in a yellow gold bezel, so nothing catches and nothing needs minding. It is the same reasoning that makes a bezel a good engagement ring for an active life.',
             ]),
@@ -441,6 +446,51 @@ def index_page():
 '''
 
 
+RECORD = Path('tools/lastmod.json')
+
+
+def page_files():
+    """Every public page, as (url, file), home first."""
+    files = sorted(Path('site').rglob('index.html'), key=lambda f: (len(f.parts), str(f)))
+    return [(f'{SITE}/' + '/'.join(f.parts[1:-1]) + ('/' if len(f.parts) > 2 else ''), f) for f in files]
+
+
+def page_images(f):
+    """Full-size JPEG of every photo on a page, as absolute addresses, in page order."""
+    out = []
+    for tag in re.findall(r'<img [^>]*>', f.read_text(encoding='utf-8')):
+        srcset = re.search(r'srcset="([^"]+)"', tag)
+        if srcset:
+            cands = [c.strip().split(' ') for c in srcset.group(1).split(',')]
+            src = max(cands, key=lambda c: int(c[1].rstrip('w')) if len(c) > 1 else 0)[0]
+        else:
+            src = re.search(r'src="([^"]+)"', tag).group(1)
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(f.as_posix()), src))
+        url = f'{SITE}/' + path.split('site/', 1)[1]
+        if url not in out:
+            out.append(url)
+    return out
+
+
+def write_sitemap():
+    """A page's date changes only when its content does, so search engines see real updates."""
+    today = datetime.now(ZoneInfo('Australia/Sydney')).date().isoformat()
+    record = json.loads(RECORD.read_text()) if RECORD.exists() else {}
+    entries = ''
+    fresh = {}
+    for url, f in page_files():
+        sha = hashlib.sha256(f.read_bytes()).hexdigest()
+        old = record.get(url, {})
+        fresh[url] = {'sha256': sha, 'lastmod': old['lastmod'] if old.get('sha256') == sha else today}
+        imgs = ''.join(f'\n    <image:image>\n      <image:loc>{u}</image:loc>\n    </image:image>' for u in page_images(f))
+        entries += f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{fresh[url]["lastmod"]}</lastmod>{imgs}\n  </url>\n'
+    RECORD.write_text(json.dumps(fresh, indent=2) + '\n')
+    Path('site/sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        f'{entries}</urlset>\n', encoding='utf-8')
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'index.html').write_text(index_page(), encoding='utf-8')
@@ -448,11 +498,8 @@ def main():
         d = OUT / g['slug']
         d.mkdir(exist_ok=True)
         (d / 'index.html').write_text(guide_page(g), encoding='utf-8')
-    latest = max(g.get('published', PUBLISHED) for g in GUIDES)
-    urls = [(f'{SITE}/', latest), (f'{SITE}/guides/', latest)] + [(f'{SITE}/guides/{g["slug"]}/', g.get('published', PUBLISHED)) for g in GUIDES]
-    urls += work.build(head, FOOT, SITE)
-    entries = ''.join(f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n' for u, d in urls)
-    Path('site/sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n', encoding='utf-8')
+    work.build(head, FOOT, SITE)
+    write_sitemap()
     print('wrote', len(GUIDES) + 1, 'guide pages,', len(work.PIECES) + 1, 'work pages and the sitemap')
 
 

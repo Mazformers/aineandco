@@ -53,8 +53,8 @@ test('the sitemap lists the home page first', async () => {
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(xml, /xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
   assert.ok((xml.match(/<loc>/g) || []).length >= 1);
-  assert.match(xml, /<loc>https:\/\/aineandco\.com\/<\/loc>/);
-  assert.match(xml, /<lastmod>2026-12-23<\/lastmod>/);
+  assert.equal(xml.match(/<loc>([^<]+)<\/loc>/)[1], 'https://aineandco.com/');
+  assert.match(xml, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 });
 
 test('the new copy keeps the house rules', async () => {

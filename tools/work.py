@@ -10,11 +10,13 @@ PUBLISHED = '2026-12-24'
 GRADING = 'Every stone comes with its own independent grading report.'
 
 
-def pic(name, alt, w, h, eager=False, sizes='(min-width: 760px) 680px, 100vw', caption=None, two=True, wide=False):
+def pic(name, alt, w, h, eager=False, sizes='(min-width: 760px) 680px, 100vw', caption=None, two=True, wide=False, half=False):
     """One photo. name is the file stem in site/img; two=True means 640 and 1080 versions exist."""
+    if half:
+        sizes = '(min-width: 760px) 334px, 50vw'
     if two:
-        webp = f'../../img/{name}-640.webp 640w, ../../img/{name}-1080.webp 1080w'
-        jpg = f'../../img/{name}-640.jpg 640w, ../../img/{name}-1080.jpg 1080w'
+        webp = f'../../img/{name}-480.webp 480w, ../../img/{name}-640.webp 640w, ../../img/{name}-1080.webp 1080w'
+        jpg = f'../../img/{name}-480.jpg 480w, ../../img/{name}-640.jpg 640w, ../../img/{name}-1080.jpg 1080w'
         img = (f'<source type="image/webp" srcset="{webp}" sizes="{sizes}">'
                f'<img src="../../img/{name}-1080.jpg" srcset="{jpg}" sizes="{sizes}" width="{w}" height="{h}" alt="{html.escape(alt)}"')
     else:
@@ -37,10 +39,10 @@ PIECES = [
         'thumb': ('slide-2', 'Debel close up: the oval diamond catching the light', 640, 800),
         'photos': [
             pic('slide-1', 'Debel on the hand, seen from above: an oval diamond on a fine yellow gold band set with small diamonds', 1080, 1350, eager=True),
-            pic('slide-2', 'Debel close up: the oval diamond catching the light', 1080, 1350),
-            pic('slide-3', 'Debel in side profile: the hidden halo beneath the stone and the cathedral shoulders rising to hold it', 1080, 1350),
-            pic('slide-4', 'Debel held between the fingers, showing the diamonds set along the band', 1080, 1350),
-            pic('slide-5', 'Debel from underneath, showing the gallery that holds the stone', 1080, 1350),
+            pic('slide-2', 'Debel close up: the oval diamond catching the light', 1080, 1350, half=True),
+            pic('slide-3', 'Debel in side profile: the hidden halo beneath the stone and the cathedral shoulders rising to hold it', 1080, 1350, half=True),
+            pic('slide-4', 'Debel held between the fingers, showing the diamonds set along the band', 1080, 1350, half=True),
+            pic('slide-5', 'Debel from underneath, showing the gallery that holds the stone', 1080, 1350, half=True),
             pic('debel-spec', 'Debel’s spec sheet: the CAD render from five angles with its measurements, beside the specification', 1080, 1350, wide=True, caption='The CAD render and spec sheet, before anything was made.'),
         ],
         'about': [
@@ -67,8 +69,8 @@ PIECES = [
         'thumb': ('rmeish-wrist-1', 'Rmeish on the wrist: an emerald cut diamond bezel set in yellow gold on a fine chain', 640, 640),
         'photos': [
             pic('rmeish-wrist-1', 'Rmeish on the wrist: an emerald cut diamond bezel set in yellow gold on a fine chain', 1080, 1080, eager=True),
-            pic('rmeish-wrist-2', 'Rmeish on the back of the hand, the emerald cut catching the light in its yellow gold bezel', 1080, 1080),
-            pic('rmeish-wrist-3', 'Rmeish lying across the wrist in sunlight, the 18K stamp on the side of the bezel', 1080, 1080),
+            pic('rmeish-wrist-2', 'Rmeish on the back of the hand, the emerald cut catching the light in its yellow gold bezel', 1080, 1080, half=True),
+            pic('rmeish-wrist-3', 'Rmeish lying across the wrist in sunlight, the 18K stamp on the side of the bezel', 1080, 1080, half=True),
             pic('rmeish-spec', 'Rmeish’s spec sheet: the CAD render of the whole bracelet, with the bezel shown from above and from the side', 1080, 1080, wide=True, caption='The CAD render and spec sheet, before anything was made.'),
         ],
         'about': [
@@ -136,8 +138,9 @@ def index_page(head, foot, site):
         src = f'../img/{name}-640.jpg'
         webp = f'../img/{name}-640.webp'
         load = 'eager' if i == 0 else 'lazy'
-        cards += (f'<li><a href="{p["slug"]}/"><picture><source type="image/webp" srcset="{webp}">'
-                  f'<img src="{src}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="{load}" decoding="async"></picture>'
+        sz = '(min-width: 640px) 300px, 85vw'
+        cards += (f'<li><a href="{p["slug"]}/"><picture><source type="image/webp" srcset="../img/{name}-480.webp 480w, {webp} 640w" sizes="{sz}">'
+                  f'<img src="{src}" srcset="../img/{name}-480.jpg 480w, {src} 640w" sizes="{sz}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="{load}" decoding="async"></picture>'
                   f'<span class="card-title">{p["name"]}</span><span class="card-kind">{p["kind"]}</span><span class="card-text">{p["card"]}</span></a></li>')
     return head('Recent work · AÏNE', description, url, [crumbs], 1) + f'''<body class="guide">
 <main class="page page-article">
