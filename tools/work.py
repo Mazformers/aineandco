@@ -31,42 +31,45 @@ PIECES = [
         'slug': 'debel',
         'name': 'Debel',
         'kind': 'An engagement ring',
-        'card': 'An oval in a close halo, on a plain 18K yellow gold band.',
-        'description': 'Debel, an AÏNE engagement ring: an oval laboratory-grown diamond in a close halo on an 18K yellow gold band. Photos and a full spec sheet.',
+        'card': 'An oval over a hidden halo, in a cathedral setting on a fine 18K yellow gold band.',
+        'description': 'Debel, an AÏNE engagement ring: an oval laboratory-grown diamond over a hidden halo, in a cathedral setting on 18K yellow gold. Photos and specs.',
         'named': 'Named after Debel, a village in the south of Lebanon.',
-        'thumb': ('slide-2', 'Debel close up: the oval diamond and its halo catching the light', 1080, 1350),
+        'thumb': ('slide-2', 'Debel close up: the oval diamond catching the light', 640, 800),
         'photos': [
-            pic('slide-1', 'Debel on the hand, seen from above: an oval diamond in a halo on a yellow gold pavé band', 1080, 1350, eager=True),
-            pic('slide-2', 'Debel close up: the oval diamond and its halo catching the light', 1080, 1350),
-            pic('slide-3', 'Debel in side profile, the halo and the band on the finger', 1080, 1350),
+            pic('slide-1', 'Debel on the hand, seen from above: an oval diamond on a fine yellow gold band set with small diamonds', 1080, 1350, eager=True),
+            pic('slide-2', 'Debel close up: the oval diamond catching the light', 1080, 1350),
+            pic('slide-3', 'Debel in side profile: the hidden halo beneath the stone and the cathedral shoulders rising to hold it', 1080, 1350),
             pic('slide-4', 'Debel held between the fingers, showing the diamonds set along the band', 1080, 1350),
             pic('slide-5', 'Debel from underneath, showing the gallery that holds the stone', 1080, 1350),
-            pic('debel-render-760', 'Debel as its CAD render: an oval diamond in a halo on a yellow gold band', 760, 760, two=False, wide=True, caption='The CAD render, before anything was made.'),
+            pic('debel-spec', 'Debel’s spec sheet: the CAD render from five angles with its measurements, beside the specification', 1080, 1350, wide=True, caption='The CAD render and spec sheet, before anything was made.'),
         ],
         'about': [
             'Debel is for someone who wants the stone to be the first thing anyone notices, and the gold to be the second.',
-            'An oval sits inside a close halo, held by a white gold head so the diamonds read brighter, on a plain yellow gold band that keeps everything else quiet.',
+            'An oval sits over a hidden halo, a ring of small diamonds tucked beneath the stone that shows from the side. The band rises in a cathedral setting to hold it, in white gold so the diamonds read brighter, on fine yellow gold with small diamonds running along it.',
         ],
         'specs': [
-            ('Stone', 'Oval, 11.77 × 8.09 mm, laboratory-grown'),
-            ('Setting', 'Halo of thirty-eight stones'),
-            ('Band', 'Plain, 18K yellow gold'),
-            ('Metal', '18K yellow gold band, 18K white gold head'),
+            ('Stone', 'Oval, 11.77 × 8.09 × 4.98 mm, laboratory-grown'),
+            ('Setting', 'Hidden halo, cathedral setting, with diamonds along the band'),
+            ('Side stones', '38: 24 at 1.4 mm and 14 at 1.9 mm'),
+            ('Band', '18K yellow gold, 2 mm wide'),
+            ('Metal', '18K yellow gold band, 18K white gold setting'),
             ('Grading', GRADING),
         ],
-        'yours': 'Every part of it can change: the shape, the halo, the band, the gold.',
+        'yours': 'Every part of it can change: the shape, the hidden halo, the band, the gold.',
     },
     {
         'slug': 'rmeish',
         'name': 'Rmeish',
         'kind': 'A bracelet',
         'card': 'One emerald cut, bezel set on a fine 18K yellow gold chain.',
-        'description': 'Rmeish, an AÏNE bracelet: one emerald cut laboratory-grown diamond, bezel set on a fine 18K yellow gold chain. Render and a full spec sheet.',
+        'description': 'Rmeish, an AÏNE bracelet: one emerald cut laboratory-grown diamond, bezel set on a fine 18K yellow gold chain. Photos and a full spec sheet.',
         'named': 'Named after Rmeish, a village in the south of Lebanon.',
-        'thumb': ('rmeish-render-760', 'Rmeish as its CAD render: an emerald cut diamond bezel set on a fine yellow gold chain', 760, 760),
+        'thumb': ('rmeish-wrist-1', 'Rmeish on the wrist: an emerald cut diamond bezel set in yellow gold on a fine chain', 640, 640),
         'photos': [
-            pic('rmeish-render-760', 'Rmeish as its CAD render: an emerald cut diamond bezel set on a fine yellow gold chain', 760, 760, eager=True, two=False, caption='Shown as its CAD render.'),
-            pic('rmeish-detail-640', 'Rmeish up close as its CAD render: the emerald cut sitting flat in its yellow gold bezel', 640, 480, two=False, caption='The bezel up close.', wide=True),
+            pic('rmeish-wrist-1', 'Rmeish on the wrist: an emerald cut diamond bezel set in yellow gold on a fine chain', 1080, 1080, eager=True),
+            pic('rmeish-wrist-2', 'Rmeish on the back of the hand, the emerald cut catching the light in its yellow gold bezel', 1080, 1080),
+            pic('rmeish-wrist-3', 'Rmeish lying across the wrist in sunlight, the 18K stamp on the side of the bezel', 1080, 1080),
+            pic('rmeish-spec', 'Rmeish’s spec sheet: the CAD render of the whole bracelet, with the bezel shown from above and from the side', 1080, 1080, wide=True, caption='The CAD render and spec sheet, before anything was made.'),
         ],
         'about': [
             'Rmeish is one stone on a fine chain, meant to be worn every day and forgotten about until someone asks.',
@@ -74,8 +77,8 @@ PIECES = [
         ],
         'specs': [
             ('Stone', 'Emerald cut, 7 × 5 mm, laboratory-grown'),
-            ('Setting', 'Bezel set'),
-            ('Chain', 'Fine cable chain, 6 inches (about 15 cm) with a 1 inch (about 2.5 cm) extension'),
+            ('Setting', 'Bezel set, 3.8 mm high'),
+            ('Chain', 'Fine cable chain, 6 inches (about 15 cm) with a 1 inch (about 2.5 cm) extension, adjustable'),
             ('Metal', '18K yellow gold'),
             ('Grading', GRADING),
         ],
@@ -122,7 +125,7 @@ def piece_page(p, head, foot, site):
 
 def index_page(head, foot, site):
     url = f'{site}/work/'
-    description = 'Recent work from AÏNE: Debel, an oval halo engagement ring, and Rmeish, an emerald cut bezel bracelet. Photos and a spec sheet for each.'
+    description = 'Recent work from AÏNE: Debel, an oval hidden halo engagement ring, and Rmeish, an emerald cut bezel bracelet. Photos and a spec sheet for each.'
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'AÏNE', 'item': f'{site}/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Recent work', 'item': url},
@@ -130,11 +133,11 @@ def index_page(head, foot, site):
     cards = ''
     for i, p in enumerate(PIECES):
         name, alt, w, h = p['thumb']
-        src = f'../img/{name}.jpg' if name.endswith('-760') else f'../img/{name}-640.jpg'
-        webp = src[:-4] + '.webp'
+        src = f'../img/{name}-640.jpg'
+        webp = f'../img/{name}-640.webp'
         load = 'eager' if i == 0 else 'lazy'
         cards += (f'<li><a href="{p["slug"]}/"><picture><source type="image/webp" srcset="{webp}">'
-                  f'<img src="{src}" width="{w if name.endswith("-760") else 640}" height="{h if name.endswith("-760") else 800}" alt="{html.escape(alt)}" loading="{load}" decoding="async"></picture>'
+                  f'<img src="{src}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="{load}" decoding="async"></picture>'
                   f'<span class="card-title">{p["name"]}</span><span class="card-kind">{p["kind"]}</span><span class="card-text">{p["card"]}</span></a></li>')
     return head('Recent work · AÏNE', description, url, [crumbs], 1) + f'''<body class="guide">
 <main class="page page-article">

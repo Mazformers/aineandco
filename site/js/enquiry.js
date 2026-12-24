@@ -16,7 +16,7 @@ export function checkPhoto(file) {
 
 // "Start a commission like this" on a piece's page links to /?like=<slug>#start.
 const LIKE = {
-  debel: { shape: 'oval', setting: 'halo', metal: '18k-yellow', notes: 'Something like Debel.' },
+  debel: { shape: 'oval', setting: 'hidden-halo', metal: '18k-yellow', notes: 'Something like Debel.' },
   rmeish: { shape: 'emerald', setting: 'bezel', metal: '18k-yellow', notes: 'Something like Rmeish, the bracelet.' },
 };
 export function presetFor(search) {

@@ -8,11 +8,11 @@ import { presetFor } from '../site/js/enquiry.js';
 const PIECES = [
   {
     slug: 'debel', h1: 'Debel', kind: 'An engagement ring', photos: 6,
-    specs: [['Stone', 'Oval, 11.77 × 8.09 mm, laboratory-grown'], ['Setting', 'Halo of thirty-eight stones'], ['Band', 'Plain, 18K yellow gold'], ['Metal', '18K yellow gold band, 18K white gold head'], ['Grading', 'Every stone comes with its own independent grading report.']],
+    specs: [['Stone', 'Oval, 11.77 × 8.09 × 4.98 mm, laboratory-grown'], ['Setting', 'Hidden halo, cathedral setting, with diamonds along the band'], ['Side stones', '38: 24 at 1.4 mm and 14 at 1.9 mm'], ['Band', '18K yellow gold, 2 mm wide'], ['Metal', '18K yellow gold band, 18K white gold setting'], ['Grading', 'Every stone comes with its own independent grading report.']],
   },
   {
-    slug: 'rmeish', h1: 'Rmeish', kind: 'A bracelet', photos: 2,
-    specs: [['Stone', 'Emerald cut, 7 × 5 mm, laboratory-grown'], ['Setting', 'Bezel set'], ['Chain', 'Fine cable chain, 6 inches (about 15 cm) with a 1 inch (about 2.5 cm) extension'], ['Metal', '18K yellow gold'], ['Grading', 'Every stone comes with its own independent grading report.']],
+    slug: 'rmeish', h1: 'Rmeish', kind: 'A bracelet', photos: 4,
+    specs: [['Stone', 'Emerald cut, 7 × 5 mm, laboratory-grown'], ['Setting', 'Bezel set, 3.8 mm high'], ['Chain', 'Fine cable chain, 6 inches (about 15 cm) with a 1 inch (about 2.5 cm) extension, adjustable'], ['Metal', '18K yellow gold'], ['Grading', 'Every stone comes with its own independent grading report.']],
   },
 ];
 const read = (f) => readFile(f, 'utf8');
@@ -48,9 +48,23 @@ test('each piece has its title, kind, a full spec sheet and its photos', async (
   }
 });
 
-test('Rmeish is shown honestly as its CAD render', async () => {
+test('Rmeish shows the finished bracelet on the wrist first, and its spec sheet last', async () => {
   const h = await read('site/work/rmeish/index.html');
-  assert.match(text(h), /CAD render/);
+  const imgs = h.match(/<img [^>]*>/g);
+  assert.match(imgs[0], /on the wrist/);
+  assert.match(imgs.at(-1), /spec sheet/);
+  assert.doesNotMatch(text(h), /Shown as its CAD render/);
+});
+
+test('each piece ends its gallery with its spec sheet render', async () => {
+  for (const p of PIECES) {
+    const h = await read(`site/work/${p.slug}/index.html`);
+    assert.match(h.match(/<img [^>]*>/g).at(-1), new RegExp(`src="../../img/${p.slug}-spec-1080.jpg"`), p.slug);
+  }
+});
+
+test('no page still describes Debel as having a plain band', async () => {
+  for (const f of ['site/index.html', 'site/work/index.html', 'site/work/debel/index.html']) assert.doesNotMatch(text(await read(f)), /plain (18K )?yellow gold band/i, f);
 });
 
 test('the Recent work page links to every piece', async () => {
@@ -100,8 +114,19 @@ test('the home page links to the work pages instead of crowding them in', async 
 });
 
 test('"Start a commission like this" fills in the form', () => {
-  assert.deepEqual(presetFor('?like=debel'), { shape: 'oval', setting: 'halo', metal: '18k-yellow', notes: 'Something like Debel.' });
+  assert.deepEqual(presetFor('?like=debel'), { shape: 'oval', setting: 'hidden-halo', metal: '18k-yellow', notes: 'Something like Debel.' });
   assert.deepEqual(presetFor('?like=rmeish'), { shape: 'emerald', setting: 'bezel', metal: '18k-yellow', notes: 'Something like Rmeish, the bracelet.' });
   assert.equal(presetFor('?like=nope'), null);
   assert.equal(presetFor(''), null);
+});
+
+test('Debel is described as a hidden halo in a cathedral setting, never a plain halo', async () => {
+  const files = ['site/index.html', 'site/work/index.html', 'site/work/debel/index.html', 'site/guides/diamond-shapes/index.html'];
+  for (const f of files) {
+    const h = await read(f);
+    assert.doesNotMatch(h, /close halo|in a halo|and its halo|the halo and/i, f);
+  }
+  const d = text(await read('site/work/debel/index.html'));
+  assert.match(d, /hidden halo/i);
+  assert.match(d, /cathedral/i);
 });

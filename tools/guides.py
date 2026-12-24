@@ -184,9 +184,9 @@ GUIDES = [
             ('An example', [
                 '<figure class="photo"><picture>'
                 '<source type="image/webp" srcset="../../img/slide-1-640.webp 640w, ../../img/slide-1-1080.webp 1080w" sizes="(min-width: 760px) 640px, 100vw">'
-                '<img src="../../img/slide-1-1080.jpg" srcset="../../img/slide-1-640.jpg 640w, ../../img/slide-1-1080.jpg 1080w" sizes="(min-width: 760px) 640px, 100vw" width="1080" height="1350" alt="Debel on the hand, seen from above: an oval laboratory-grown diamond in a close halo on a yellow gold band" loading="lazy" decoding="async">'
+                '<img src="../../img/slide-1-1080.jpg" srcset="../../img/slide-1-640.jpg 640w, ../../img/slide-1-1080.jpg 1080w" sizes="(min-width: 760px) 640px, 100vw" width="1080" height="1350" alt="Debel on the hand, seen from above: an oval laboratory-grown diamond on a fine yellow gold band set with small diamonds" loading="lazy" decoding="async">'
                 '</picture><figcaption>Debel, from the AÏNE collection.</figcaption></figure>',
-                'Debel has an oval laboratory-grown diamond measuring 11.77 × 8.09 mm inside a close halo, on a yellow gold band. The halo makes the oval read larger again, and the white gold head keeps the stones looking bright against the yellow gold.',
+                'Debel has an oval laboratory-grown diamond measuring 11.77 × 8.09 mm over a hidden halo, in a cathedral setting on a yellow gold band. The hidden halo adds sparkle from the side without changing the clean outline of the oval, and the white gold setting keeps the stones looking bright against the yellow gold.',
             ]),
         ],
         'sources': [
@@ -265,9 +265,9 @@ GUIDES = [
             ]),
             ('An example', [
                 '<figure class="photo"><picture>'
-                '<source type="image/webp" srcset="../../img/rmeish-render-760.webp">'
-                '<img src="../../img/rmeish-render-760.jpg" width="760" height="760" alt="Rmeish as its CAD render: an emerald cut diamond bezel set on a fine yellow gold chain" loading="lazy" decoding="async">'
-                '</picture><figcaption>Rmeish, shown as its CAD render.</figcaption></figure>',
+                '<source type="image/webp" srcset="../../img/rmeish-wrist-1-640.webp 640w, ../../img/rmeish-wrist-1-1080.webp 1080w" sizes="(min-width: 760px) 640px, 100vw">'
+                '<img src="../../img/rmeish-wrist-1-1080.jpg" srcset="../../img/rmeish-wrist-1-640.jpg 640w, ../../img/rmeish-wrist-1-1080.jpg 1080w" sizes="(min-width: 760px) 640px, 100vw" width="1080" height="1080" alt="Rmeish on the wrist: an emerald cut laboratory-grown diamond bezel set in yellow gold on a fine chain" loading="lazy" decoding="async">'
+                '</picture><figcaption>Rmeish, from <a href="../../work/rmeish/">recent work</a>.</figcaption></figure>',
                 'Rmeish sets a small emerald cut flat in a yellow gold bezel, so nothing catches and nothing needs minding. It is the same reasoning that makes a bezel a good engagement ring for an active life.',
             ]),
         ],
