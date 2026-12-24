@@ -8,6 +8,8 @@ import html
 import json
 from pathlib import Path
 
+import work
+
 SITE = 'https://aineandco.com'
 OUT = Path('site/guides')
 PUBLISHED = '2026-12-23'
@@ -462,9 +464,10 @@ def main():
         (d / 'index.html').write_text(guide_page(g), encoding='utf-8')
     latest = max(g.get('published', PUBLISHED) for g in GUIDES)
     urls = [(f'{SITE}/', latest), (f'{SITE}/guides/', latest)] + [(f'{SITE}/guides/{g["slug"]}/', g.get('published', PUBLISHED)) for g in GUIDES]
+    urls += work.build(head, FOOT, SITE)
     entries = ''.join(f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n' for u, d in urls)
     Path('site/sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n', encoding='utf-8')
-    print('wrote', len(GUIDES) + 1, 'pages and the sitemap')
+    print('wrote', len(GUIDES) + 1, 'guide pages,', len(work.PIECES) + 1, 'work pages and the sitemap')
 
 
 if __name__ == '__main__':

@@ -107,36 +107,17 @@
 
   <section class="work" aria-labelledby="work-title">
     <h2 id="work-title" class="kicker">Recent work</h2>
-    <figure class="piece">
-      <div class="pair">
-        <picture>
-          <source type="image/webp" srcset="img/debel-render-760.webp">
-          <img src="img/debel-render-760.jpg" width="760" height="760" alt="Debel as its CAD render: an oval diamond in a halo on a yellow gold band" loading="lazy" decoding="async">
-        </picture>
-        <picture>
-          <source type="image/webp" srcset="img/slide-2-640.webp">
-          <img src="img/slide-2-640.jpg" width="640" height="800" alt="Debel finished and photographed, the oval diamond and its halo catching the light" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <figcaption>
-        <span class="piece-name">Debel</span>
-        <span class="piece-kind">An engagement ring</span>
-        <span class="piece-text">An oval in a close halo, on a plain 18K yellow gold band. The render first, then the ring.</span>
-      </figcaption>
-    </figure>
-    <figure class="piece">
-      <div class="single">
-        <picture>
-          <source type="image/webp" srcset="img/rmeish-render-760.webp">
-          <img src="img/rmeish-render-760.jpg" width="760" height="760" alt="Rmeish as its CAD render: an emerald cut diamond bezel set on a fine yellow gold chain" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <figcaption>
-        <span class="piece-name">Rmeish</span>
-        <span class="piece-kind">A bracelet</span>
-        <span class="piece-text">One emerald cut, bezel set on a fine 18K yellow gold chain. Shown as its CAD render.</span>
-      </figcaption>
-    </figure>
+    <ul class="tiles">
+      <li><a href="work/debel/">
+        <picture><source type="image/webp" srcset="img/slide-2-640.webp"><img src="img/slide-2-640.jpg" width="640" height="800" alt="Debel close up: the oval diamond and its halo catching the light" loading="lazy" decoding="async"></picture>
+        <span class="tile-name">Debel</span><span class="tile-kind">An engagement ring</span>
+      </a></li>
+      <li><a href="work/rmeish/">
+        <picture><source type="image/webp" srcset="img/rmeish-render-760.webp"><img src="img/rmeish-render-760.jpg" width="760" height="760" alt="Rmeish as its CAD render: an emerald cut diamond bezel set on a fine yellow gold chain" loading="lazy" decoding="async"></picture>
+        <span class="tile-name">Rmeish</span><span class="tile-kind">A bracelet</span>
+      </a></li>
+    </ul>
+    <p class="start-link"><a href="work/">Photos and spec sheets for each piece</a></p>
   </section>
 
   <section class="start" id="start" aria-labelledby="start-title">
@@ -203,6 +184,8 @@
   </section>
 
   <footer class="foot">
+    <a href="work/">Recent work</a>
+    <span class="sep" aria-hidden="true">·</span>
     <a href="guides/">Guides</a>
     <span class="sep" aria-hidden="true">·</span>
     <a href="https://www.instagram.com/aineatelier_/" rel="noopener">Instagram</a>

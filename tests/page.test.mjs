@@ -77,14 +77,14 @@ test('without JavaScript the form is hidden, so an email can never land in the a
   assert.match(html, /<form class="enquiry"[^>]*method="post"/);
 });
 
-test('recent work: Debel as render and photograph, Rmeish as its render, no prices', () => {
+test('recent work: two tiles linking to each piece, no prices', () => {
   const work = html.slice(html.indexOf('<section class="work"'), html.indexOf('<section class="start"'));
   assert.match(work, /<h2 id="work-title" class="kicker">Recent work<\/h2>/);
-  for (const s of ['Debel', 'An engagement ring', 'Rmeish', 'A bracelet', 'Shown as its CAD render.']) assert.ok(work.includes(s), s);
   const imgs = work.match(/<img [^>]*>/g) || [];
-  assert.equal(imgs.length, 3);
+  assert.equal(imgs.length, 2);
   for (const i of imgs) { assert.match(i, /alt="[^"]{20,}"/); assert.match(i, /loading="lazy"/); assert.match(i, /width="\d+" height="\d+"/); }
   assert.doesNotMatch(work, /\$|AUD|price/i);
+  assert.match(html, /<a href="work\/">Recent work<\/a>/);
 });
 
 test('the enquiry form: labelled fields, a hidden trap, an optional photo, the privacy line', () => {

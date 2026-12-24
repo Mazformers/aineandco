@@ -14,6 +14,16 @@ export function checkPhoto(file) {
   return '';
 }
 
+// "Start a commission like this" on a piece's page links to /?like=<slug>#start.
+const LIKE = {
+  debel: { shape: 'oval', setting: 'halo', metal: '18k-yellow', notes: 'Something like Debel.' },
+  rmeish: { shape: 'emerald', setting: 'bezel', metal: '18k-yellow', notes: 'Something like Rmeish, the bracelet.' },
+};
+export function presetFor(search) {
+  const like = new URLSearchParams(search || '').get('like');
+  return Object.hasOwn(LIKE, like ?? '') ? { ...LIKE[like] } : null;
+}
+
 const clean = (v, n) => String(v ?? '').trim().slice(0, n);
 
 export function createEnquiry({ fetchImpl = (...a) => fetch(...a), url, key, newId = () => crypto.randomUUID() }) {
@@ -74,6 +84,8 @@ export function mountEnquiry(form, { url, key }) {
   const chosen = form.querySelector('.photo-name');
   const enquiry = createEnquiry({ url, key });
   const say = (text, bad) => { status.textContent = text; status.classList.toggle('is-error', !!bad); };
+  const preset = presetFor(location.search);
+  if (preset) for (const [k, v] of Object.entries(preset)) form.elements[k].value = v;
 
   input.addEventListener('change', () => {
     const file = input.files[0];
