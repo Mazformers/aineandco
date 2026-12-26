@@ -126,7 +126,7 @@ GUIDES = [
         'body': [
             ('The steps', [
                 '<ol class="steps">'
-                '<li><strong>You send a rough design.</strong> Pick a shape, setting, band and metal in the builder, then add a few lines about who it is for. “Not sure” is a fine answer to any of it.</li>'
+                '<li><strong>You send a rough design.</strong> Tell us the shape, setting, band and metal you have in mind in the commission form, then add a few lines about who it is for. “Not sure” is a fine answer to any of it.</li>'
                 '<li><strong>We reply within 24 hours.</strong> A person reads what you sent and comes back with one recommendation and the reasons for it.</li>'
                 '<li><strong>We post you a ring sizer.</strong> It is free and comes to your door. If the ring is a surprise, there are other ways to find the size.</li>'
                 '<li><strong>You see the ring as a render.</strong> It usually arrives within 48 hours and shows the exact piece from every angle. Change anything you like, as many times as you like, at no cost.</li>'
