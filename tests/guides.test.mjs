@@ -13,6 +13,7 @@ const GUIDES = [
   { slug: 'bezel-vs-claw-settings', h1: 'Bezel vs claw settings', title: 'Bezel vs claw settings for an engagement ring · AÏNE', date: '2026-12-24' },
   { slug: 'find-ring-size-secretly', h1: 'How to find their ring size without asking', title: 'How to find their ring size without asking · AÏNE', date: '2026-12-24' },
   { slug: 'diamond-grading-report', h1: 'How to read a diamond grading report', title: 'How to read a laboratory-grown diamond grading report · AÏNE', date: '2026-12-24' },
+  { slug: 'platinum-vs-white-gold', h1: 'Platinum vs white gold', title: 'Platinum vs white gold for an engagement ring · AÏNE', date: '2026-12-28' },
 ];
 const PAGES = [{ slug: '', file: 'site/guides/index.html', url: 'https://aineandco.com/guides/' },
   ...GUIDES.map((g) => ({ ...g, file: `site/guides/${g.slug}/index.html`, url: `https://aineandco.com/guides/${g.slug}/` }))];

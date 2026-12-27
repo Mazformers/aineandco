@@ -346,6 +346,56 @@ GUIDES = [
             ('Reports to indicate post-growth treatments', 'Rapaport', 'https://rapaport.com/news/igi-lab-grown-reports-to-indicate-treatments/'),
         ],
     },
+    {
+        'slug': 'platinum-vs-white-gold',
+        'published': '2026-12-28',
+        'h1': 'Platinum vs white gold',
+        'title': 'Platinum vs white gold for an engagement ring · AÏNE',
+        'card': 'How each looks, how each wears, the weight, the upkeep, sensitive skin and how to choose.',
+        'description': 'Platinum and white gold compared for an engagement ring: colour, weight, how each wears over the years, upkeep, sensitive skin and how to choose.',
+        'lede': 'Both are white metals and both make a beautiful engagement ring. Platinum is white all the way through, heavier on the hand and needs no plating. White gold is gold mixed with white metals and finished with a bright plating that is renewed every few years. The difference is in how each one wears over time.',
+        'body': [
+            ('What each one is', [
+                '<strong>Platinum</strong> used in jewellery is mostly pure. A ring stamped 950 is 95 per cent platinum, with a small amount of another metal to work it.',
+                '<strong>White gold</strong> is yellow gold mixed with white metals such as palladium, silver or nickel. On its own it is a soft, warm grey, so it is plated with rhodium, a bright white metal from the platinum family, to give it the crisp white finish you see in a jeweller’s case.',
+            ]),
+            ('Side by side', [
+                table(['', 'Platinum', 'White gold'], [
+                    ['Colour', 'Naturally bright white, and stays that way', 'Warm grey underneath, bright white while the plating is fresh'],
+                    ['Weight', 'Noticeably heavier', 'Lighter'],
+                    ['Fresh scratches', 'Shows small marks sooner and softens to a satin look', 'Stays polished a little longer'],
+                    ['Over many years', 'Very little metal is lost', 'Slowly wears thinner'],
+                    ['Upkeep', 'An occasional polish, if you want the shine back', 'New rhodium plating every few years'],
+                    ['Fine detail', 'Softer edges over time', 'Holds engraving, milgrain and crisp edges well'],
+                ], wide=True),
+            ]),
+            ('How each one wears', [
+                'This is the part most people do not expect. When platinum is knocked or scratched, the metal is pushed aside rather than worn away. Over months the surface builds up a soft, satin finish that jewellers call a patina. Some people love it. If you prefer the mirror shine, a jeweller can polish it back.',
+                'White gold resists small surface scratches a little better at first, so it keeps its shine longer between visits. But each scratch and each polish removes a tiny amount of metal, so over many years a white gold band and its claws slowly get thinner. Having the claws checked about once a year is good practice with either metal.',
+            ]),
+            ('Weight on the hand', [
+                'Platinum is one of the densest metals used in jewellery. A ring in 90 per cent platinum weighs about 60 per cent more than the same ring in 14K gold. Some people like the solid feel of that. Others prefer a ring they can forget they are wearing.',
+            ]),
+            ('Keeping it white', [
+                'Rhodium plating on white gold usually lasts around three years with good care, sooner on a ring worn every day and never taken off. As it wears, the warmer colour of the gold shows through, first on the underside of the band where it rubs. A jeweller can clean, polish and replate it, and it comes back looking new.',
+                'Platinum never needs plating. Its colour is the metal itself, so it looks the same in twenty years as it does on the day you give it.',
+            ]),
+            ('Sensitive skin', [
+                'Nickel is the most common cause of allergic contact dermatitis, and about 8 per cent of people are allergic to it, according to the Australasian Society of Clinical Immunology and Allergy. A reaction usually shows a few days after contact as an itchy rash. Some white gold contains nickel, while platinum is mostly pure and is considered hypoallergenic. If they have reacted to costume jewellery or a watch strap before, platinum is the safer choice, or ask for white gold made without nickel.',
+            ]),
+            ('How to choose', [
+                'Choose platinum if they want a ring that stays white without upkeep, have sensitive skin, or like the feel of something weighty. It suits a ring that will be worn every day for decades.',
+                'Choose white gold if they prefer a lighter ring, want sharp edges or fine engraving to stay crisp, or would rather keep a high shine with a replating every few years. It also pairs easily with yellow or rose gold in the same design.',
+                'Whichever you choose, you will see the design in a CAD render and approve it before anything is made.',
+            ]),
+        ],
+        'sources': [
+            ('White gold vs platinum: what is the difference?', 'Larsen Jewellery', 'https://www.larsenjewellery.com.au/engagement-rings/guide/platinum-vs-white-gold'),
+            ('Platinum, from the metals buying guide', 'Jewelers of America', 'https://jewelers.org/buying-jewelry/jewelry-buying-guides/jewelry-metals-buying-guide/platinum-jewelry'),
+            ('Allergic contact dermatitis: frequently asked questions (2024)', 'Australasian Society of Clinical Immunology and Allergy', 'https://allergy.org.au/images/pc/ASCIA_PC_Allergic_contact_dermatitis_FAQ_2024.pdf'),
+            ('Pros and cons of choosing a platinum ring vs white gold', 'Shiels Jewellers', 'https://www.shiels.com.au/blog/platinum-vs-white-gold-rings/'),
+        ],
+    },
 ]
 
 
