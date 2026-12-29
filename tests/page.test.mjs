@@ -7,7 +7,7 @@ const html = await readFile('site/index.html', 'utf8');
 
 test('language, title and a single heading', () => {
   assert.match(html, /<html lang="en-AU">/);
-  assert.match(html, /<title>AÏNE · Made once\. Meant entirely\.<\/title>/);
+  assert.match(html, /<title>AÏNE \(Aine\) · Bespoke engagement rings, Australia<\/title>/);
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });

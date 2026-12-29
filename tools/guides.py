@@ -86,9 +86,9 @@ GUIDES = [
     {
         'slug': 'engagement-ring-cost-australia',
         'h1': 'What a bespoke engagement ring costs in Australia',
-        'title': 'What a bespoke engagement ring costs in Australia · AÏNE',
+        'title': 'How much does an engagement ring cost in Australia? · AÏNE',
         'card': 'Typical prices by carat, where the money goes, and what is not worth paying extra for.',
-        'description': 'What bespoke engagement rings with laboratory-grown diamonds cost in Australia by carat, where the money goes and what to skip. In AUD with GST.',
+        'description': 'How much engagement rings cost in Australia, by carat and metal, where the money goes and what is not worth paying extra for. In AUD with GST.',
         'lede': 'The average engagement ring in Australia cost $6,842 in 2026, according to Easy Weddings’ annual wedding industry report. A bespoke ring with a laboratory-grown diamond in 18ct gold or platinum typically starts at about $3,000 for 1 carat and $8,000 for 3 carats. The setting and the size of the stone decide most of where yours lands.',
         'body': [
             ('Typical starting prices for a finished ring', [
@@ -189,9 +189,9 @@ GUIDES = [
         'slug': '14k-vs-18k-gold',
         'published': '2026-12-24',
         'h1': '14K vs 18K gold for an engagement ring',
-        'title': '14K vs 18K gold for an engagement ring · AÏNE',
+        'title': 'Best gold for an engagement ring: 14K vs 18K · AÏNE',
         'card': 'What the numbers mean, how each looks and wears, white gold and allergies, and how to choose.',
-        'description': 'What 14K and 18K mean, how each looks and wears day to day, what to know about white gold and allergies, and how to choose for an engagement ring.',
+        'description': 'Which gold is best for an engagement ring? 14K and 18K compared: colour, everyday wear, white gold and allergies, and how to choose.',
         'lede': 'The number tells you how much of the metal is pure gold. 18K is 75 per cent gold and 14K is about 58.5 per cent. 18K has the deeper colour and costs more because it holds more gold. 14K is a little harder, so it shows fewer marks from daily wear. Both are solid gold and both suit an engagement ring.',
         'body': [
             ('What the numbers mean', [
