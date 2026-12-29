@@ -6,10 +6,10 @@ import { dirname, join, normalize } from 'node:path';
 
 const GUIDES = [
   { slug: 'lab-grown-vs-natural-diamonds', h1: 'Laboratory-grown vs natural diamonds', title: 'Laboratory-grown vs natural diamonds: what is different · AÏNE' },
-  { slug: 'engagement-ring-cost-australia', h1: 'What a bespoke engagement ring costs in Australia', title: 'What a bespoke engagement ring costs in Australia · AÏNE' },
+  { slug: 'engagement-ring-cost-australia', h1: 'What a bespoke engagement ring costs in Australia', title: 'How much does an engagement ring cost in Australia? · AÏNE' },
   { slug: 'how-a-bespoke-ring-is-made', h1: 'How a bespoke engagement ring is made', title: 'How a bespoke engagement ring is made · AÏNE' },
   { slug: 'diamond-shapes', h1: 'Choosing a diamond shape for an engagement ring', title: 'Choosing a diamond shape for an engagement ring · AÏNE' },
-  { slug: '14k-vs-18k-gold', h1: '14K vs 18K gold for an engagement ring', title: '14K vs 18K gold for an engagement ring · AÏNE', date: '2026-12-24' },
+  { slug: '14k-vs-18k-gold', h1: '14K vs 18K gold for an engagement ring', title: 'Best gold for an engagement ring: 14K vs 18K · AÏNE', date: '2026-12-24' },
   { slug: 'bezel-vs-claw-settings', h1: 'Bezel vs claw settings', title: 'Bezel vs claw settings for an engagement ring · AÏNE', date: '2026-12-24' },
   { slug: 'find-ring-size-secretly', h1: 'How to find their ring size without asking', title: 'How to find their ring size without asking · AÏNE', date: '2026-12-24' },
   { slug: 'diamond-grading-report', h1: 'How to read a diamond grading report', title: 'How to read a laboratory-grown diamond grading report · AÏNE', date: '2026-12-24' },
