@@ -20,7 +20,7 @@ OUT = Path('site/guides')
 PUBLISHED = '2026-12-23'
 
 SIGNUP = '''  <section class="cta" aria-labelledby="cta-title">
-    <p class="when" id="cta-title">Commissions open in early 2027.</p>
+    <p class="when" id="cta-title">Commissions are now open.</p>
     <p class="cta-line"><a class="button-link" href="{home}#start">Start your commission</a></p>
   </section>'''
 

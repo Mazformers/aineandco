@@ -13,7 +13,7 @@ test('language, title and a single heading', () => {
 });
 
 test('the agreed words, exactly', () => {
-  for (const s of ['Made once. Meant entirely.', 'Commissions open in early 2027.', '© 2026 AÏNE', 'https://www.instagram.com/aineatelier_/']) {
+  for (const s of ['Made once. Meant entirely.', 'Commissions are now open.', '© 2026 AÏNE', 'https://www.instagram.com/aineatelier_/']) {
     assert.ok(html.includes(s), s);
   }
   assert.match(html, /<span lang="ar" dir="rtl">عيوني<\/span> · my eyes/);
@@ -101,7 +101,7 @@ test('the enquiry form: labelled fields, a hidden trap, an optional photo, the p
 test('one form only: the commission brief, straight after the opening line', () => {
   assert.doesNotMatch(html, /class="signup|Be the first to know|We will email you once/);
   assert.equal((html.match(/<form /g) || []).length, 1);
-  const when = html.indexOf('<p class="when rise">Commissions open in early 2027.</p>');
+  const when = html.indexOf('<p class="when rise">Commissions are now open.</p>');
   const start = html.indexOf('<section class="start');
   assert.ok(when > 0 && when < start && start < html.indexOf('<section class="work"'));
   assert.doesNotMatch(html, /Or start your commission now/);
@@ -123,7 +123,7 @@ test('the opening: photos beside the promise, with a button to the form', () => 
   const hero = html.slice(html.indexOf('<header class="hero'), html.indexOf('</header>'));
   assert.ok(hero.includes('<section class="gallery'), 'carousel in the opening');
   const text = hero.slice(hero.indexOf('<div class="hero-text'));
-  for (const s of ['Made once. Meant entirely.', 'designed in Australia.', 'Commissions open in early 2027.']) assert.ok(text.includes(s), s);
+  for (const s of ['Made once. Meant entirely.', 'designed in Australia.', 'Commissions are now open.']) assert.ok(text.includes(s), s);
   assert.match(text, /<a class="button-link" href="#start">Start your commission<\/a>/);
 });
 

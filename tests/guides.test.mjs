@@ -59,7 +59,7 @@ test('each guide ends with one way in: a button to the commission form, and no e
   for (const p of PAGES) {
     const html = await read(p.file);
     assert.doesNotMatch(html, /<form /);
-    assert.ok(html.includes('Commissions open in early 2027.'));
+    assert.ok(html.includes('Commissions are now open.'));
     assert.match(html, /<script type="module" src="\.\.\/(\.\.\/)?js\/guide\.js"><\/script>/);
   }
 });
