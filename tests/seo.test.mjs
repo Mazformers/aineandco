@@ -11,7 +11,7 @@ test('the new line is on the page, between the tagline and the opening date', ()
   assert.equal(text, LINE);
   assert.match(html, /<span class="nowrap">laboratory-grown<\/span>/);
   assert.ok(line > html.indexOf('Made once. Meant entirely.</p>'), 'after the tagline');
-  assert.ok(line < html.indexOf('<p class="when rise">Commissions open'), 'before the date');
+  assert.ok(line < html.indexOf('<p class="when rise">Commissions are now open'), 'before the date');
 });
 
 test('the business details in code match the page', () => {
